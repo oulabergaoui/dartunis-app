@@ -11,7 +11,9 @@
 <meta property="og:url" content="https://dartunis.onrender.com/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="icone.png">
+<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icone-180.png"><link rel="icon" type="image/png" href="/icone-48.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dartunis">
+<script>/* Le navigateur propose l'installation très tôt : on garde sa question pour le bouton. */ let question = null; addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); question = e; });</script>
 <link rel="preload" href="Rakkas-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face { font-family: Rakkas; src: url(Rakkas-Regular.woff2); font-display: swap }
@@ -92,6 +94,8 @@
   .app .two { align-items: start }
   .way { display: grid; gap: 1rem; justify-items: start } .way + .way { margin-top: 2.4rem; padding-top: 2.4rem; border-top: 1px solid var(--door) }
   .way ol { padding-inline-start: 1.3rem; display: grid; gap: .5rem } .way li::marker { font-weight: 600 }
+  .way summary { min-height: 44px; display: flex; align-items: center; color: var(--soft); text-decoration: underline; text-underline-offset: 4px; cursor: pointer } .way details > * + * { margin-top: .9rem }
+  [hidden] { display: none !important }
   .way svg { display: inline; vertical-align: -3px }
   .scan { display: none } .qr { width: 11rem; color: var(--ink) }
   .note { padding: .9rem 1.1rem; border-radius: 14px; background: #fff }
@@ -175,15 +179,18 @@
     </div>
     <div id="ways">
       <div class="way" id="android">
-        <h3>Android</h3>
-        <div class="note" id="inside" hidden data-t="inside">Facebook et Instagram bloquent le téléchargement. Le bouton ouvre cette page dans Chrome.</div>
-        <a class="btn" id="get" href="https://oulabergaoui.github.io/dartunis-app/dartunis.apk" download="dartunis.apk" data-t="get">Télécharger l’application</a>
-        <p class="fine" id="state" role="status" data-t="size">51 Mo. Vous recevez une notification quand votre commande avance.</p>
-        <ol><li data-t="a1">Quand le téléchargement finit, touchez Ouvrir.</li><li data-t="a2">La première fois, Android demande une autorisation : touchez Paramètres, puis Autoriser.</li><li data-t="a3">Touchez Installer.</li></ol>
+        <h3 data-t="android">Android et ordinateur</h3>
+        <div class="note" id="inside" hidden data-t="inside">Facebook et Instagram bloquent l’installation. Le bouton ouvre cette page dans Chrome.</div>
+        <button class="btn" id="put" type="button" data-t="install">Installer l’application</button>
+        <p class="fine" id="state" role="status" data-t="size">Rien à télécharger. Vous recevez une notification quand votre commande avance.</p>
+        <details><summary data-t="file">Je préfère le fichier Android (APK, 51 Mo)</summary>
+          <p><a class="btn plain" id="get" href="https://oulabergaoui.github.io/dartunis-app/dartunis.apk" download="dartunis.apk" data-t="get">Télécharger le fichier</a></p>
+          <ol><li data-t="a1">Quand le téléchargement finit, touchez Ouvrir.</li><li data-t="a2">La première fois, Android demande une autorisation : touchez Paramètres, puis Autoriser.</li><li data-t="a3">Touchez Installer.</li></ol>
+        </details>
       </div>
       <div class="way" id="iphone">
         <h3>iPhone</h3>
-        <ol><li data-t="i1">Ouvrez cette page dans Safari, puis entrez dans la boutique.</li><li><span data-t="i2">Touchez Partager</span> <svg width="17" height="20" viewBox="0 0 17 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 12.5V1.5M5 4.5l3.5-3.5L12 4.5M5 8H2v11h13V8h-3"/></svg><span data-t="i2b">, puis Sur l’écran d’accueil.</span></li><li data-t="i3">Touchez Ajouter. Créez votre compte depuis la nouvelle icône.</li></ol>
+        <ol><li data-t="i1">Ouvrez cette page dans Safari.</li><li><span data-t="i2">Touchez Partager</span> <svg width="17" height="20" viewBox="0 0 17 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 12.5V1.5M5 4.5l3.5-3.5L12 4.5M5 8H2v11h13V8h-3"/></svg><span data-t="i2b">, puis Sur l’écran d’accueil.</span></li><li data-t="i3">Touchez Ajouter, puis connectez-vous depuis la nouvelle icône.</li></ol>
       </div>
     </div>
   </div></section>
@@ -205,18 +212,18 @@
   const fr = { otherLang: 'عرض الموقع بالعربية', kg: '{p} / kg', piece: '{p} la pièce', out: 'Épuisé pour le moment', see: 'Choisir', pieces: '{n} pièces', fewPieces: '{n} pièces', boxFrom: 'boîte à {p}',
     near: 'Grand Tunis', far: 'Autres gouvernorats', from: 'Dès {p} d’achats', free: 'Livraison offerte', pickup: 'Retrait en boutique', offered: 'Gratuit', hours: 'Horaires', closed: 'Jour de fermeture',
     deposit: 'À partir de {p}, la boutique demande un acompte de {n} % en espèces.', days: ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'],
-    whatsapp: 'WhatsApp', phone: 'Téléphone', findUs: 'Adresse', soon: 'Les vitrines se préparent. Revenez bientôt.', started: 'Le téléchargement commence. Suivez les étapes ci-dessous.', chrome: 'Ouvrir dans Chrome' };
+    whatsapp: 'WhatsApp', phone: 'Téléphone', findUs: 'Adresse', soon: 'Les vitrines se préparent. Revenez bientôt.', started: 'Le téléchargement commence. Suivez les étapes ci-dessous.', chrome: 'Ouvrir dans Chrome', put: 'C’est installé : ouvrez l’icône Dartunis.', menu: 'Ouvrez le menu du navigateur (⋮), puis touchez « Installer l’application » ou « Ajouter à l’écran d’accueil ». Si l’icône Dartunis est déjà là, c’est fait.' };
   all('[data-t]').forEach((e) => { fr[e.dataset.t] ??= e.textContent; });
   const ar = { otherLang: 'Afficher le site en français', kg: '{p} / كغ', piece: '{p} للقطعة', out: 'نفد حاليًا', see: 'اختر', pieces: '{n} قطعة', fewPieces: '{n} قطع', boxFrom: 'العلبة بـ {p}',
     near: 'تونس الكبرى', far: 'بقية الولايات', from: 'ابتداءً من {p}', free: 'توصيل مجاني', pickup: 'الاستلام من المحل', offered: 'مجاني', hours: 'أوقات العمل', closed: 'يوم الراحة',
     deposit: 'ابتداءً من {p}، يطلب المحل تسبقة قدرها {n} % نقدًا.', days: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
-    whatsapp: 'واتساب', phone: 'الهاتف', findUs: 'العنوان', soon: 'الواجهات قيد الإعداد. عد إلينا قريبًا.', started: 'بدأ التحميل. اتبع الخطوات أدناه.', chrome: 'افتح في Chrome',
+    whatsapp: 'واتساب', phone: 'الهاتف', findUs: 'العنوان', soon: 'الواجهات قيد الإعداد. عد إلينا قريبًا.', started: 'بدأ التحميل. اتبع الخطوات أدناه.', chrome: 'افتح في Chrome', put: 'تم التثبيت: افتح أيقونة Dartunis.', menu: 'افتح قائمة المتصفح (⋮) ثم اضغط على «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». إن كانت أيقونة Dartunis موجودة فقد تم الأمر.', android: 'Android والحاسوب', file: 'أفضّل ملف Android (APK، 51 ميغا)',
     navShop: 'الواجهة', navHow: 'كيف تطلب', navFees: 'التوصيل', navContact: 'اتصل بنا', open: 'افتح المحل', h1: 'املأ علبتك بحلويات تونسية', lead: 'اختر بالكيلو أو قطعة بقطعة، واطلب في دقائق. توصيل أو استلام من المحل، والدفع نقدًا.',
     enter: 'ادخل إلى المحل', install: 'ثبّت التطبيق', shopTitle: 'في الواجهة', shopText: 'المس الحلوى لاختيار الكمية.', all: 'عرض كل المحل', boxTitle: 'علبة، قطعة بقطعة', boxText: 'تضع كل قطعة في العلبة بنفسك، ويتغير السعر مع كل قطعة.', boxGo: 'املأ علبتي',
     howTitle: 'اطلب في ثلاث خطوات', s1: 'اختر', s1t: 'بالكيلو أو بالقطعة أو في علبة.', s2: 'حدّد اليوم والساعة', s2t: 'يوصل لك المحل الطلبية، أو تأتي لاستلامها.', s3: 'تابع طلبيتك، ثم ادفع نقدًا', s3t: 'ترى متى يؤكد المحل طلبيتك ومتى يحضّرها. لا نطلب أي بطاقة.',
     feesTitle: 'التوصيل والدفع', feesText: 'الدفع نقدًا، عند التوصيل أو في المحل.', appTitle: 'احتفظ بالمحل في هاتفك', appText: 'التطبيق مجاني. حسابك هو نفسه في الموقع وفي التطبيق.', scan: 'امسح هذا الرمز بهاتفك.',
-    inside: 'فيسبوك وإنستغرام يمنعان التحميل. الزر يفتح هذه الصفحة في Chrome.', get: 'حمّل التطبيق', size: '51 ميغا. تصلك إشعارات عند تقدم طلبيتك.', a1: 'بعد انتهاء التحميل، اضغط على «فتح».', a2: 'في المرة الأولى يطلب الهاتف إذنًا: اضغط على «الإعدادات» ثم «السماح».', a3: 'اضغط على «تثبيت».',
-    i1: 'افتح هذه الصفحة في Safari ثم ادخل إلى المحل.', i2: 'اضغط على زر «مشاركة»', i2b: '، ثم «إضافة إلى الشاشة الرئيسية».', i3: 'اضغط على «إضافة»، ثم أنشئ حسابك من الأيقونة الجديدة.',
+    inside: 'فيسبوك وإنستغرام يمنعان التثبيت. الزر يفتح هذه الصفحة في Chrome.', get: 'حمّل الملف', size: 'لا شيء للتحميل. تصلك إشعارات عند تقدم طلبيتك.', a1: 'بعد انتهاء التحميل، اضغط على «فتح».', a2: 'في المرة الأولى يطلب الهاتف إذنًا: اضغط على «الإعدادات» ثم «السماح».', a3: 'اضغط على «تثبيت».',
+    i1: 'افتح هذه الصفحة في Safari.', i2: 'اضغط على زر «مشاركة»', i2b: '، ثم «إضافة إلى الشاشة الرئيسية».', i3: 'اضغط على «إضافة»، ثم سجّل دخولك من الأيقونة الجديدة.',
     contactTitle: 'تواصل مع المحل', wait: 'ستظهر معلومات الاتصال بعد لحظات.', terms: 'شروط البيع', privacy: 'الخصوصية' };
 
   // La langue est partagée avec la boutique.
@@ -295,23 +302,30 @@
   document.body.classList.toggle('pc', !android && !apple);
   if (apple) $('ways').prepend($('iphone'));
   function device() {
-    if (!inside) return;
-    $('inside').hidden = false; $('get').removeAttribute('download'); $('get').textContent = t('chrome');
-    $('get').href = `intent://${location.host}/?installer#Intent;scheme=https;package=com.android.chrome;end`;
+    $('inside').hidden = !inside;
+    if (inside) $('put').textContent = t('chrome');
   }
-  $('get').addEventListener('click', () => { if (!inside) $('state').textContent = t('started'); });
+  $('put').addEventListener('click', async () => {
+    if (inside) { location.href = `intent://${location.host}/?installer#Intent;scheme=https;package=com.android.chrome;end`; return; }
+    if (!question) { $('state').textContent = t('menu'); return; }
+    const asked = question; question = null; // elle ne sert qu'une fois
+    await asked.prompt();
+    if ((await asked.userChoice).outcome === 'accepted') $('state').textContent = t('put');
+  });
+  $('get').addEventListener('click', () => { $('state').textContent = t('started'); });
+  // Déjà ouvert depuis l'icône : rien à installer.
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) { $('application').hidden = true; document.querySelectorAll('a[href="#application"]').forEach((a) => { a.hidden = true; }); }
   draw();
-  // Le lien « ?installer » : le téléchargement part seul, une fois par visite.
-  if (new URLSearchParams(location.search).has('installer')) {
-    $('application').scrollIntoView();
-    let done = false; try { done = sessionStorage.getItem('parti') === '1'; sessionStorage.setItem('parti', '1'); } catch { /* stockage refusé */ }
-    if (android && !inside && !done) setTimeout(() => $('get').click(), 900);
-  }
+  // La page grandit quand la vitrine arrive : on y revient, tant que la personne n'a pas touché l'écran.
+  let aim = new URLSearchParams(location.search).has('installer');
+  const goInstall = () => { if (aim) $('application').scrollIntoView({ behavior: 'instant' }); };
+  for (const e of ['touchstart', 'wheel', 'keydown']) addEventListener(e, () => { aim = false; }, { passive: true, once: true });
+  goInstall(); addEventListener('load', goInstall);
 
   // La vraie vitrine. Le serveur gratuit peut dormir : une minute de patience, puis un deuxième essai.
   const get = async (path) => { for (let i = 0; ; i++) try { const r = await fetch(API + path, { signal: AbortSignal.timeout(75000) }); if (!r.ok) throw r.status; return await r.json(); } catch (e) { if (i) throw e; } };
-  get('/catalog').then((x) => { shop = { products: [...x.products].sort((a, b) => b.available - a.available || b.featured - a.featured), boxSizes: x.boxSizes }; drawShop(); }).catch(() => {});
-  get('/settings').then((x) => { info = x; drawInfo(); }).catch(() => {});
+  get('/catalog').then((x) => { shop = { products: [...x.products].sort((a, b) => b.available - a.available || b.featured - a.featured), boxSizes: x.boxSizes }; drawShop(); goInstall(); }).catch(() => {});
+  get('/settings').then((x) => { info = x; drawInfo(); goInstall(); }).catch(() => {});
 </script>
 </body>
 </html>

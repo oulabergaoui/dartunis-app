@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Dartunis Admin</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icone-180.png"><link rel="icon" type="image/png" href="/icone-48.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Admin">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="same-origin">
+<script>
+/* Lu par frontend/shared/src/pwa/pwa.web.ts. Le navigateur propose l'installation avant que l'application soit chargée : on garde sa question. */
+var DARTUNIS = { version: '1a366edeca00', question: null };
+addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); DARTUNIS.question = e; });
+/* Une page rechargée : 404.html l'a envoyée ici avec son adresse. */
+(function () { var p = new URLSearchParams(location.search).get('p'); if (p && p.indexOf('/') === 0 && p.indexOf('//') !== 0) history.replaceState(null, '', p); })();
+</script>
+</head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/_expo/static/js/web/__common-e53018cffabc1c0f164e632f12e67a82.js" defer></script><script src="/_expo/static/js/web/entry-3723479c32a908cd8208daa82c1993fa.js" defer></script>
+</body>
+</html>
