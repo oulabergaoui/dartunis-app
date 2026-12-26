@@ -7,7 +7,7 @@
 <meta name="description" content="Commandez vos douceurs et salés tunisiens. Paiement en espèces.">
 <meta property="og:title" content="Dartunis, l’application">
 <meta property="og:description" content="Commandez vos douceurs et salés tunisiens. Paiement en espèces.">
-<meta property="og:image" content="https://oulabergaoui.github.io/dartunis-app/partage.png">
+<meta property="og:image" content="https://dartunis.onrender.com/partage.png">
 <meta name="theme-color" content="#fbf6f2">
 <link rel="icon" href="icone.png">
 <style>
@@ -57,7 +57,7 @@
     <p lang="ar">التطبيق متوفر لهواتف أندرويد فقط حاليًا.</p>
   </div>
 
-  <a class="get" id="get" href="dartunis.apk" download="dartunis.apk"><span><b>Télécharger l’application</b><b lang="ar">حمّل التطبيق</b></span></a>
+  <a class="get" id="get" href="https://oulabergaoui.github.io/dartunis-app/dartunis.apk" download="dartunis.apk"><span><b>Télécharger l’application</b><b lang="ar">حمّل التطبيق</b></span></a>
   <p id="state" role="status">Android, 51 Mo. Gratuit.</p>
 
   <section id="how">
@@ -71,6 +71,8 @@
   <footer>Paiement en espèces, à la livraison ou en boutique. Téléchargez l’application seulement depuis cette page.</footer>
 </main>
 <script>
+  // Une seule adresse pour les clients : l'ancienne y mène.
+  if (location.host.endsWith('github.io')) location.replace('https://dartunis.onrender.com/');
   const ua = navigator.userAgent, $ = (id) => document.getElementById(id);
   const inside = /FBAN|FBAV|FB_IAB|Instagram|musical_ly|TikTok|BytedanceWebview|Snapchat/i.test(ua);
   const started = () => { $('state').textContent = 'Le téléchargement commence. Suivez les 3 étapes ci-dessous.'; };
@@ -84,7 +86,7 @@
     // Le téléchargement part seul, une fois par visite : revenir sur la page ne le relance pas.
     let done = false;
     try { done = sessionStorage.getItem('parti') === '1'; sessionStorage.setItem('parti', '1'); } catch { /* stockage refusé */ }
-    if (!done) setTimeout(() => $('get').click(), 900);
+    if (!done && !location.host.endsWith('github.io')) setTimeout(() => $('get').click(), 900);
   }
   if (!inside) $('get').addEventListener('click', started);
 </script>
