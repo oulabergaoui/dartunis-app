@@ -3,110 +3,318 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dartunis, l’application</title>
-<meta name="description" content="Commandez vos douceurs et salés tunisiens. Paiement en espèces.">
-<meta property="og:title" content="Dartunis, l’application">
-<meta property="og:description" content="Commandez vos douceurs et salés tunisiens. Paiement en espèces.">
+<title>Dar MIMA, douceurs tunisiennes à Monastir</title>
+<meta name="description" content="Remplissez votre coffret de douceurs tunisiennes et commandez en ligne. Livraison ou retrait en boutique, paiement en espèces.">
+<meta property="og:title" content="Dar MIMA, douceurs tunisiennes à Monastir">
+<meta property="og:description" content="Remplissez votre coffret et commandez en ligne. Livraison ou retrait, paiement en espèces.">
 <meta property="og:image" content="https://dartunis.onrender.com/partage.png">
-<meta name="theme-color" content="#fbf6f2">
+<meta property="og:url" content="https://dartunis.onrender.com/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icone.png">
+<link rel="preload" href="Rakkas-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face { font-family: Rakkas; src: url(Rakkas-Regular.woff2); font-display: swap }
   @font-face { font-family: Readex; src: url(ReadexPro-Regular.woff2); font-display: swap }
   @font-face { font-family: Readex; font-weight: 600; src: url(ReadexPro-SemiBold.woff2); font-display: swap }
-  :root { --ink: #5a4640; --soft: #7d655d; --tint: #fbf6f2; --honey: #eed3c6; --caramel: #b98d7c; --lip: #d9b5a4 }
+  :root { --ink: #5a4640; --soft: #7d655d; --wall: #f9f1ec; --tint: #fbf6f2; --honey: #eed3c6; --lip: #d9b5a4; --caramel: #a9705e; --door: #e6cbbd; --line: #efe3dc; --stripe: #f0cfc2 }
   * { box-sizing: border-box; margin: 0 }
-  body { font: 400 16px/1.55 Readex, system-ui, sans-serif; color: var(--ink); background: #fff }
-  main { max-width: 26rem; margin: 0 auto; padding: 2.25rem 1.25rem 3rem }
-  header { text-align: center }
-  header img { width: 7.5rem; height: 7.5rem; border-radius: 1.6rem; display: block; margin: 0 auto 1rem }
-  h1 { font: 400 2.9rem/1 Rakkas, serif }
-  header p { color: var(--soft); margin-top: .5rem }
-  [lang=ar] { direction: rtl }
-  .get { display: block; margin: 1.6rem 0 0; padding: 5px; border-radius: 14px; background: var(--honey); box-shadow: 0 4px 0 var(--lip); color: var(--ink); text-align: center; text-decoration: none }
-  .get span { display: block; border: 1.5px dashed var(--caramel); border-radius: 10px; padding: .7rem 1rem }
-  .get b { display: block; font-weight: 600; font-size: 1.1rem }
-  .get:active { transform: translateY(4px); box-shadow: none }
-  .get:focus-visible, a:focus-visible { outline: 3px solid var(--caramel); outline-offset: 3px }
-  #state { min-height: 1.6rem; margin-top: .9rem; text-align: center; font-size: .92rem; color: var(--soft) }
-  .note { margin-top: 1.4rem; padding: 1rem 1.1rem; border-radius: 14px; background: var(--tint) }
-  h2 { font: 400 1.6rem/1.2 Rakkas, serif; margin: 1.9rem 0 .9rem }
-  ol { list-style: none; padding: 0; counter-reset: n }
-  li { counter-increment: n; display: grid; grid-template-columns: 2.1rem 1fr; gap: .8rem; padding: .85rem 0; border-top: 1px solid #efe3dc }
-  li::before { content: counter(n); width: 2.1rem; height: 2.1rem; display: grid; place-items: center; font-weight: 600; font-size: .88rem; line-height: 1; background: var(--honey); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%) }
-  li [lang=ar] { display: block; color: var(--soft) }
-  footer { margin-top: 1.6rem; font-size: .88rem; color: var(--soft) }
-  svg { vertical-align: -3px }
-  #web { margin-top: 1.4rem; text-align: center }
-  #web a { color: var(--ink); font-weight: 600 }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100% }
+  body { font: 400 1rem/1.6 Readex, system-ui, sans-serif; color: var(--ink); background: #fff }
+  img, svg { display: block; max-width: 100% } img { height: auto }
+  a { color: inherit }
+  .in { width: min(70rem, 100% - 2.5rem); margin-inline: auto }
+  h1, h2 { font-family: Rakkas, serif; font-weight: 400; text-wrap: balance }
+  h1 { font-size: clamp(2.6rem, 1.7rem + 4vw, 4.5rem); line-height: 1.04 }
+  h2 { font-size: clamp(2rem, 1.6rem + 1.7vw, 2.9rem); line-height: 1.12 }
+  [lang=ar] h1, [lang=ar] h2 { font-family: Readex, sans-serif; font-weight: 600; line-height: 1.4 }
+  [lang=ar] h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.3rem) } [lang=ar] h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem) }
+  h3 { font-size: 1.1rem; font-weight: 600; line-height: 1.4 }
+  .lead { color: var(--soft); max-width: 34rem; font-size: 1.08rem }
+  :focus-visible { outline: 3px solid var(--caramel); outline-offset: 3px; border-radius: 8px }
   [hidden] { display: none !important }
+
+  .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 3.4rem; padding: .5rem 2rem; border: 0; border-radius: 14px; background: var(--honey); box-shadow: 0 4px 0 var(--lip); color: var(--ink); font: 600 1.02rem/1.2 Readex, sans-serif; text-align: center; text-decoration: none; cursor: pointer }
+  .btn::before { content: ""; position: absolute; inset: 5px; border: 1.5px solid #c39584; border-radius: 10px; pointer-events: none }
+  .btn:hover { background: #ebcabb } .btn:active { transform: translateY(4px); box-shadow: none }
+  .btn.plain { background: #fff; box-shadow: 0 0 0 1.5px var(--door) } .btn.plain::before { content: none } .btn.plain:hover { background: var(--tint) } .btn.plain:active { transform: none; background: var(--wall) }
+
+  /* En-tête */
+  .top { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line) }
+  .top .in { display: flex; align-items: center; gap: 1.6rem; min-height: 4.2rem }
+  .name { display: flex; align-items: center; gap: .7rem; text-decoration: none; margin-inline-end: auto }
+  .name img { width: 2.6rem; height: 2.6rem; border-radius: .7rem }
+  .name b { font: 400 1.6rem/1 Rakkas, serif; unicode-bidi: isolate; direction: ltr }
+  .top nav { display: none; gap: 1.6rem } .top nav a { text-decoration: none; padding: .5rem 0 } .top nav a:hover { text-decoration: underline; text-underline-offset: .35em; text-decoration-color: var(--lip) }
+  #lang { min-width: 2.75rem; min-height: 2.75rem; border: 1.5px solid var(--door); border-radius: 12px; background: #fff; color: inherit; font: 600 1rem/1 Readex, sans-serif; cursor: pointer }
+  .top .btn { min-height: 2.75rem; padding: .3rem 1.1rem; font-size: .95rem; border-radius: 12px; box-shadow: none } .top .btn::before { content: none }
+
+  /* Accueil : la toile rayée du coffret */
+  .hero { overflow: hidden; background: repeating-linear-gradient(90deg, var(--tint) 0 44px, #fff 44px 88px) }
+  .hero .in { display: grid; gap: 1.5rem; padding-block: 2.6rem 3rem }
+  .say { display: grid; gap: 1.2rem; justify-items: start; align-content: center }
+  .acts { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: .4rem }
+  .box { position: relative; width: min(100%, 31rem); aspect-ratio: 1; margin: 0 auto; padding: 0; border: 0; background: none; cursor: pointer }
+  .box img { position: absolute; inset: 0; width: 100%; height: 100% }
+  .box .lid { transition: transform .75s cubic-bezier(.6, 0, .3, 1), opacity .25s .5s }
+  .box.open .lid { transform: translateY(-115%) rotate(-8deg); opacity: 0 }
+
+  /* Store et vitrine */
+  .awn { height: 3.4rem; margin-bottom: -3.4rem; position: relative; z-index: 1; filter: drop-shadow(0 8px 8px #5a46401f) }
+  .awn svg { width: 100%; height: 100% }
+  .shop { background: linear-gradient(#f3e2d8, var(--wall) 14rem) }
+  .shop > .in { padding-block: 5.6rem 4.5rem }
+  .head { display: grid; gap: .5rem; margin-bottom: 2.4rem }
+  .goods { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.4rem, 100%), 1fr)); gap: 2.4rem 1.2rem }
+  .goods a { display: grid; justify-items: center; gap: .25rem; text-align: center; text-decoration: none }
+  .cup { position: relative; width: 100%; max-width: 19rem; aspect-ratio: 1; margin-bottom: .9rem }
+  .cup svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .6s cubic-bezier(.2, .8, .3, 1) }
+  .goods a:hover .cup svg { transform: rotate(24deg) }
+  .cup img, .cup i { position: absolute; inset: 8.5%; width: 83%; height: 83%; border-radius: 50%; object-fit: cover; background: #f3e2d6 }
+  .goods .n { font: 400 1.55rem/1.2 Rakkas, serif } [lang=ar] .goods .n { font: 600 1.15rem/1.5 Readex, sans-serif }
+  .goods .p { font-weight: 600; min-height: 1.6em } .goods .out { color: var(--soft) }
+  .goods .see { color: var(--caramel); text-decoration: underline; text-underline-offset: .3em; font-size: .95rem }
+  .goods.few { grid-template-columns: repeat(2, minmax(0, 19rem)); justify-content: start; column-gap: clamp(1.2rem, 7vw, 6rem) }
+  .more { margin-top: 2.6rem }
+
+  .block > .in { padding-block: 4.5rem }
+  .two { display: grid; gap: 2.4rem; align-items: center }
+  .two .txt { display: grid; gap: 1.2rem; justify-items: start }
+  .sizes { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .7rem } .sizes li { padding: .5rem 1.1rem; border-radius: 12px; background: var(--wall) } .sizes b { font-weight: 600 }
+
+  .steps { background: var(--tint) }
+  .steps ol { list-style: none; padding: 0; counter-reset: n; display: grid; gap: 2.2rem }
+  .steps li { counter-increment: n; display: grid; grid-template-columns: 7.4rem 1fr; gap: 1.2rem; align-items: center }
+  .steps figure { border: 5px solid #fff; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1.5px var(--door) }
+  .steps h3::before { content: counter(n) ". " } .steps p { color: var(--soft) }
+
+  dl { border-top: 1px solid var(--line) } dl div { display: flex; justify-content: space-between; gap: 1.5rem; padding: .95rem 0; border-bottom: 1px solid var(--line) } dt { color: var(--soft) } dd { margin: 0; font-weight: 600; text-align: end }
+  .fine { color: var(--soft); font-size: .95rem }
+
+  .app { background: var(--wall) }
+  .app .two { align-items: start }
+  .way { display: grid; gap: 1rem; justify-items: start } .way + .way { margin-top: 2.4rem; padding-top: 2.4rem; border-top: 1px solid var(--door) }
+  .way ol { padding-inline-start: 1.3rem; display: grid; gap: .5rem } .way li::marker { font-weight: 600 }
+  .way svg { display: inline; vertical-align: -3px }
+  .scan { display: none } .qr { width: 11rem; color: var(--ink) }
+  .note { padding: .9rem 1.1rem; border-radius: 14px; background: #fff }
+  #state { min-height: 1.6em }
+
+  .links { list-style: none; padding: 0; display: grid; gap: .8rem }
+  .links a { display: grid; gap: .1rem; padding: 1rem 1.2rem; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1.5px var(--door); text-decoration: none } .links a:hover { background: var(--tint) }
+  .links span { color: var(--soft); font-size: .95rem } .links b { font-weight: 600; font-size: 1.1rem }
+  footer { border-top: 1px solid var(--line) } footer .in { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; padding-block: 1.6rem 2.2rem; color: var(--soft); font-size: .95rem } footer span { margin-inline-end: auto }
+
+  @media (min-width: 52rem) {
+    .top nav { display: flex }
+    .hero .in { grid-template-columns: 1.1fr .9fr; gap: 3rem; padding-block: 3.6rem 4rem }
+    .goods { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)) }
+    .two { grid-template-columns: 1fr 1fr; gap: 5rem } .two.flip > :first-child { order: 2 }
+    .steps ol { grid-template-columns: repeat(3, 1fr); gap: 2.2rem } .steps li { grid-template-columns: 1fr; align-content: start } 
+    .shop .in:has(.few) { display: grid; grid-template-columns: 1fr 1.7fr; grid-template-rows: auto 1fr; column-gap: 4rem } .shop .in:has(.few) .goods { grid-area: 1 / 2 / 3; justify-content: end } .shop .in:has(.few) .head { align-self: end } .shop .in:has(.few) .more { margin: 0 }
+    .steps figure { border-radius: 28px; border-width: 8px }
+    .links { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)) }
+    .block > .in, .shop > .in { padding-block: 5.5rem } .shop > .in { padding-top: 6.6rem }
+    .pc .scan { display: flex; gap: 1.6rem; align-items: center }
+  }
+  @media (max-width: 26rem) { .top .btn { display: none } .acts .btn { width: 100% } .acts { width: 100% } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important } }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <img src="icone.png" alt="" width="120" height="120">
-    <h1>Dartunis</h1>
-    <p>Sucré et salé tunisiens, à commander en quelques minutes</p>
-    <p lang="ar">حلو ومالح تونسي، اطلبه في دقائق</p>
-  </header>
+<header class="top"><div class="in">
+  <a class="name" href="#haut"><img src="icone.png" alt="" width="42" height="42"><b data-name>دار MIMA</b></a>
+  <nav><a href="#vitrine" data-t="navShop">La vitrine</a><a href="#commander" data-t="navHow">Commander</a><a href="#livraison" data-t="navFees">Livraison</a><a href="#contact" data-t="navContact">Contact</a></nav>
+  <button id="lang" type="button" lang="ar" aria-label="عرض الموقع بالعربية">ع</button>
+  <a class="btn" href="/app/" data-in data-t="open">Ouvrir la boutique</a>
+</div></header>
 
-  <div class="note" id="inside" hidden>
-    <p>Cette page est ouverte dans une autre application, qui bloque le téléchargement. Touchez le bouton pour passer dans Chrome.</p>
-    <p lang="ar">اضغط على الزر لفتح الصفحة في Chrome وتحميل التطبيق.</p>
-  </div>
-  <a class="get" id="get" href="https://oulabergaoui.github.io/dartunis-app/dartunis.apk" download="dartunis.apk"><span><b>Télécharger l’application</b><b lang="ar">حمّل التطبيق</b></span></a>
-  <p id="state" role="status">Android, 51 Mo. Gratuit.</p>
-
-  <section id="iphone" hidden>
-    <a class="get" href="/app/"><span><b>Ouvrir la boutique</b><b lang="ar">افتح المحل</b></span></a>
-    <div class="note" id="safari" hidden>
-      <p>Pour garder l’icône sur votre iPhone, ouvrez d’abord cette page dans <b>Safari</b> : touchez <b>⋯</b>, puis <b>Ouvrir dans le navigateur</b>.</p>
-      <p lang="ar">افتح هذه الصفحة في Safari أولاً.</p>
+<main id="haut">
+  <section class="hero"><div class="in">
+    <div class="say">
+      <h1 data-t="h1">Remplissez votre coffret de douceurs tunisiennes</h1>
+      <p class="lead" data-t="lead">Choisissez au kilo ou pièce par pièce, et commandez en quelques minutes. Livraison ou retrait en boutique, paiement en espèces.</p>
+      <div class="acts"><a class="btn" href="/app/" data-box data-t="enter">Entrer dans la boutique</a><a class="btn plain" href="#application" data-t="install">Installer l’application</a></div>
     </div>
-    <h2>Garder Dartunis sur l’iPhone</h2>
-    <ol>
-      <li><div>Ouvrez la boutique, puis touchez <b>Partager</b> <svg width="17" height="20" viewBox="0 0 17 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 12.5V1.5M5 4.5l3.5-3.5L12 4.5M5 8H2v11h13V8h-3"/></svg> dans Safari.<span lang="ar">افتح المحل ثم اضغط على زر «مشاركة».</span></div></li>
-      <li><div>Touchez <b>Sur l’écran d’accueil</b>.<span lang="ar">اختر «إضافة إلى الشاشة الرئيسية».</span></div></li>
-      <li><div>Touchez <b>Ajouter</b>. L’icône s’ouvre comme une application. Créez votre compte depuis cette icône.<span lang="ar">اضغط على «إضافة»، ثم أنشئ حسابك من الأيقونة.</span></div></li>
-    </ol>
-  </section>
+    <button class="box" id="box" type="button" data-box aria-label="Entrer dans la boutique"><img src="site/ouvert.webp" alt="" width="840" height="840"><img class="lid" src="site/ferme.webp" alt="" width="840" height="840" fetchpriority="high"></button>
+  </div></section>
 
-  <section id="how">
-    <h2>Installer</h2>
+  <div class="awn" aria-hidden="true"><svg id="awn"></svg></div>
+  <section class="shop" id="vitrine"><div class="in">
+    <div class="head"><h2 data-t="shopTitle">Dans la vitrine</h2><p class="lead" data-t="shopText">Touchez une douceur pour choisir votre quantité.</p></div>
+    <ul class="goods" id="goods"></ul>
+    <p class="more"><a class="btn" href="/app/" data-in data-t="all">Voir toute la boutique</a></p>
+  </div></section>
+
+  <section class="block"><div class="in two flip">
+    <img src="site/ouvert.webp" alt="" width="840" height="840" loading="lazy" style="width:min(100%,27rem);height:auto;margin-inline:auto">
+    <div class="txt">
+      <h2 data-t="boxTitle">Un coffret, pièce par pièce</h2>
+      <p class="lead" data-t="boxText">Vous posez chaque douceur dans la boîte. Le prix se met à jour à chaque pièce.</p>
+      <ul class="sizes" id="sizes"></ul>
+      <a class="btn" href="/app/coffret" data-in data-t="boxGo">Composer mon coffret</a>
+    </div>
+  </div></section>
+
+  <section class="block steps" id="commander"><div class="in">
+    <div class="head"><h2 data-t="howTitle">Commander en trois étapes</h2></div>
     <ol>
-      <li><div>Quand le téléchargement finit, touchez <b>Ouvrir</b>. Sinon, cherchez <b>dartunis.apk</b> dans vos téléchargements.<span lang="ar">بعد انتهاء التحميل، اضغط على «فتح».</span></div></li>
-      <li><div>Android vous demande une autorisation la première fois : touchez <b>Paramètres</b>, puis <b>Autoriser</b>.<span lang="ar">إذا طلب الهاتف إذنًا، اضغط على «الإعدادات» ثم «السماح».</span></div></li>
-      <li><div>Touchez <b>Installer</b>, et attendez la fin avant de quitter.<span lang="ar">اضغط على «تثبيت» وانتظر حتى يكتمل.</span></div></li>
+      <li><figure><img src="site/etape1.webp" alt="" width="780" height="880" loading="lazy"></figure><div><h3 data-t="s1">Choisissez</h3><p data-t="s1t">Au kilo, à la pièce ou en coffret.</p></div></li>
+      <li><figure><img src="site/etape2.webp" alt="" width="780" height="880" loading="lazy"></figure><div><h3 data-t="s2">Donnez le jour et l’heure</h3><p data-t="s2t">La boutique vous livre, ou vous venez chercher la commande.</p></div></li>
+      <li><figure><img src="site/etape3.webp" alt="" width="780" height="880" loading="lazy"></figure><div><h3 data-t="s3">Suivez, puis payez en espèces</h3><p data-t="s3t">Vous voyez quand la boutique confirme et prépare. Aucune carte n’est demandée.</p></div></li>
     </ol>
-  </section>
-  <p id="web"><a href="/app/">Commander sans installer</a> <span lang="ar">اطلب دون تثبيت</span></p>
-  <footer>Paiement en espèces, à la livraison ou en boutique. Téléchargez l’application seulement depuis cette page.</footer>
+  </div></section>
+
+  <section class="block" id="livraison"><div class="in two">
+    <div class="txt"><h2 data-t="feesTitle">Livraison et paiement</h2><p class="lead" data-t="feesText">Vous réglez en espèces, à la livraison ou en boutique.</p><p class="fine" id="deposit"></p></div>
+    <dl id="fees"></dl>
+  </div></section>
+
+  <section class="block app" id="application"><div class="in two">
+    <div class="txt">
+      <h2 data-t="appTitle">Gardez la boutique sur votre téléphone</h2>
+      <p class="lead" data-t="appText">L’application est gratuite. Votre compte est le même sur le site et dans l’application.</p>
+      <div class="scan"><svg class="qr" viewBox="0 0 29 29" role="img" aria-label="QR code"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM13 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM0 9h1v1h-1zM3 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM17 11h1v1h-1zM27 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM13 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM9 25h1v1h-1zM14 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1z" fill="currentColor"/></svg><p data-t="scan">Scannez ce code avec votre téléphone.</p></div>
+    </div>
+    <div id="ways">
+      <div class="way" id="android">
+        <h3>Android</h3>
+        <div class="note" id="inside" hidden data-t="inside">Facebook et Instagram bloquent le téléchargement. Le bouton ouvre cette page dans Chrome.</div>
+        <a class="btn" id="get" href="https://oulabergaoui.github.io/dartunis-app/dartunis.apk" download="dartunis.apk" data-t="get">Télécharger l’application</a>
+        <p class="fine" id="state" role="status" data-t="size">51 Mo. Vous recevez une notification quand votre commande avance.</p>
+        <ol><li data-t="a1">Quand le téléchargement finit, touchez Ouvrir.</li><li data-t="a2">La première fois, Android demande une autorisation : touchez Paramètres, puis Autoriser.</li><li data-t="a3">Touchez Installer.</li></ol>
+      </div>
+      <div class="way" id="iphone">
+        <h3>iPhone</h3>
+        <ol><li data-t="i1">Ouvrez cette page dans Safari, puis entrez dans la boutique.</li><li><span data-t="i2">Touchez Partager</span> <svg width="17" height="20" viewBox="0 0 17 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 12.5V1.5M5 4.5l3.5-3.5L12 4.5M5 8H2v11h13V8h-3"/></svg><span data-t="i2b">, puis Sur l’écran d’accueil.</span></li><li data-t="i3">Touchez Ajouter. Créez votre compte depuis la nouvelle icône.</li></ol>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block" id="contact"><div class="in">
+    <div class="head"><h2 data-t="contactTitle">Parler à la boutique</h2><p class="lead" id="wait" data-t="wait">Les coordonnées s’affichent dans un instant.</p></div>
+    <ul class="links" id="links"></ul>
+  </div></section>
 </main>
+<footer><div class="in"><span><bdi data-name>دار MIMA</bdi></span><a href="/app/conditions" data-in data-t="terms">Conditions de vente</a><a href="/app/confidentialite" data-in data-t="privacy">Confidentialité</a></div></footer>
+
 <script>
-  // Une seule adresse pour les clients : l'ancienne y mène.
   if (location.host.endsWith('github.io')) location.replace('https://dartunis.onrender.com/');
-  const ua = navigator.userAgent, $ = (id) => document.getElementById(id);
-  const inside = /FBAN|FBAV|FB_IAB|Instagram|musical_ly|TikTok|BytedanceWebview|Snapchat/i.test(ua);
-  const started = () => { $('state').textContent = 'Le téléchargement commence. Suivez les 3 étapes ci-dessous.'; };
-  // Un iPad récent se présente comme un Mac, mais son écran est tactile.
-  const apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  if (apple) {
-    $('iphone').hidden = false; $('safari').hidden = !inside;
-    $('get').hidden = $('state').hidden = $('how').hidden = $('web').hidden = true;
+  const API = 'https://dartunis-api-kubr.onrender.com/v1';
+  const $ = (id) => document.getElementById(id), all = (q) => document.querySelectorAll(q);
+  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const keep = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
+
+  const fr = { otherLang: 'عرض الموقع بالعربية', kg: '{p} / kg', piece: '{p} la pièce', out: 'Épuisé pour le moment', see: 'Choisir', pieces: '{n} pièces', fewPieces: '{n} pièces', boxFrom: 'boîte à {p}',
+    near: 'Grand Tunis', far: 'Autres gouvernorats', from: 'Dès {p} d’achats', free: 'Livraison offerte', pickup: 'Retrait en boutique', offered: 'Gratuit', hours: 'Horaires', closed: 'Jour de fermeture',
+    deposit: 'À partir de {p}, la boutique demande un acompte de {n} % en espèces.', days: ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'],
+    whatsapp: 'WhatsApp', phone: 'Téléphone', findUs: 'Adresse', soon: 'Les vitrines se préparent. Revenez bientôt.', started: 'Le téléchargement commence. Suivez les étapes ci-dessous.', chrome: 'Ouvrir dans Chrome' };
+  all('[data-t]').forEach((e) => { fr[e.dataset.t] ??= e.textContent; });
+  const ar = { otherLang: 'Afficher le site en français', kg: '{p} / كغ', piece: '{p} للقطعة', out: 'نفد حاليًا', see: 'اختر', pieces: '{n} قطعة', fewPieces: '{n} قطع', boxFrom: 'العلبة بـ {p}',
+    near: 'تونس الكبرى', far: 'بقية الولايات', from: 'ابتداءً من {p}', free: 'توصيل مجاني', pickup: 'الاستلام من المحل', offered: 'مجاني', hours: 'أوقات العمل', closed: 'يوم الراحة',
+    deposit: 'ابتداءً من {p}، يطلب المحل تسبقة قدرها {n} % نقدًا.', days: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+    whatsapp: 'واتساب', phone: 'الهاتف', findUs: 'العنوان', soon: 'الواجهات قيد الإعداد. عد إلينا قريبًا.', started: 'بدأ التحميل. اتبع الخطوات أدناه.', chrome: 'افتح في Chrome',
+    navShop: 'الواجهة', navHow: 'كيف تطلب', navFees: 'التوصيل', navContact: 'اتصل بنا', open: 'افتح المحل', h1: 'املأ علبتك بحلويات تونسية', lead: 'اختر بالكيلو أو قطعة بقطعة، واطلب في دقائق. توصيل أو استلام من المحل، والدفع نقدًا.',
+    enter: 'ادخل إلى المحل', install: 'ثبّت التطبيق', shopTitle: 'في الواجهة', shopText: 'المس الحلوى لاختيار الكمية.', all: 'عرض كل المحل', boxTitle: 'علبة، قطعة بقطعة', boxText: 'تضع كل قطعة في العلبة بنفسك، ويتغير السعر مع كل قطعة.', boxGo: 'املأ علبتي',
+    howTitle: 'اطلب في ثلاث خطوات', s1: 'اختر', s1t: 'بالكيلو أو بالقطعة أو في علبة.', s2: 'حدّد اليوم والساعة', s2t: 'يوصل لك المحل الطلبية، أو تأتي لاستلامها.', s3: 'تابع طلبيتك، ثم ادفع نقدًا', s3t: 'ترى متى يؤكد المحل طلبيتك ومتى يحضّرها. لا نطلب أي بطاقة.',
+    feesTitle: 'التوصيل والدفع', feesText: 'الدفع نقدًا، عند التوصيل أو في المحل.', appTitle: 'احتفظ بالمحل في هاتفك', appText: 'التطبيق مجاني. حسابك هو نفسه في الموقع وفي التطبيق.', scan: 'امسح هذا الرمز بهاتفك.',
+    inside: 'فيسبوك وإنستغرام يمنعان التحميل. الزر يفتح هذه الصفحة في Chrome.', get: 'حمّل التطبيق', size: '51 ميغا. تصلك إشعارات عند تقدم طلبيتك.', a1: 'بعد انتهاء التحميل، اضغط على «فتح».', a2: 'في المرة الأولى يطلب الهاتف إذنًا: اضغط على «الإعدادات» ثم «السماح».', a3: 'اضغط على «تثبيت».',
+    i1: 'افتح هذه الصفحة في Safari ثم ادخل إلى المحل.', i2: 'اضغط على زر «مشاركة»', i2b: '، ثم «إضافة إلى الشاشة الرئيسية».', i3: 'اضغط على «إضافة»، ثم أنشئ حسابك من الأيقونة الجديدة.',
+    contactTitle: 'تواصل مع المحل', wait: 'ستظهر معلومات الاتصال بعد لحظات.', terms: 'شروط البيع', privacy: 'الخصوصية' };
+
+  // La langue est partagée avec la boutique.
+  const LANG = 'dartunis-client-lang';
+  let lang = keep(LANG) ?? (navigator.language.startsWith('ar') ? 'ar' : 'fr');
+  const t = (k, v = {}) => String((lang === 'ar' ? ar : fr)[k]).replace(/\{(\w)\}/g, (_, x) => v[x]);
+  const money = (m) => `${String(Math.floor(m / 1000)).replace(/\B(?=(\d{3})+$)/g, '\u202f')}${m % 1000 ? ',' + String(m % 1000).padStart(3, '0') : ''}\u00a0${lang === 'ar' ? 'د.ت' : 'DT'}`;
+  const say = (x) => (lang === 'ar' && x.ar) || x.fr;
+
+  // En attendant le serveur : les douceurs sans leur prix. Le serveur donne ensuite la vraie vitrine.
+  let shop = { products: [{ id: 'a1d3c2de-b2ba-427f-b6bc-3aa7755d3615', name: { fr: 'Zouza caramel', ar: 'زوزة بالكرامال' }, imageUrl: 'site/zouza.webp', available: true }, { id: 'd0c2c920-cc5a-4dc8-86c6-57c481ff7c4b', name: { fr: 'Sablé', ar: 'سابلي بمعجون الاجاص' }, imageUrl: 'site/sable.webp', available: true }], boxSizes: [{ pieces: 9 }, { pieces: 16 }, { pieces: 25 }] };
+  let info = null;
+  const CUP = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46.5" fill="#fff" stroke="#e0bfae" stroke-width="5" stroke-dasharray="3.2 2.043"/></svg>';
+
+  function drawShop() {
+    const list = shop.products.slice(0, 8), ul = $('goods');
+    ul.classList.toggle('few', list.length > 0 && list.length < 3);
+    ul.replaceChildren(...list.map((p) => {
+      const li = make('li'), a = make('a'), cup = make('div', 'cup');
+      a.href = '/app/produit/' + encodeURIComponent(p.id); a.dataset.in = '';
+      cup.innerHTML = CUP;
+      const pic = make(p.imageUrl ? 'img' : 'i'); if (p.imageUrl) { pic.src = p.imageUrl; pic.alt = ''; }
+      cup.append(pic);
+      const price = !p.available ? t('out') : p.price ? t(p.unit === 'kg' ? 'kg' : 'piece', { p: money(p.price) }) : '';
+      a.append(cup, make('span', 'n', say(p.name)), make('span', p.available ? 'p' : 'p out', price), make('span', 'see', t('see')));
+      li.append(a); return li;
+    }));
+    if (!list.length) ul.replaceChildren(make('li', '', t('soon')));
+    $('sizes').replaceChildren(...shop.boxSizes.map((s) => { const li = make('li'); li.append(make('b', '', t(s.pieces > 10 ? 'pieces' : 'fewPieces', { n: s.pieces })), s.price ? (lang === 'ar' ? '، ' : ', ') + t('boxFrom', { p: money(s.price) }) : ''); return li; }));
   }
-  else if (/Android/.test(ua) && inside) {
-    $('inside').hidden = false;
-    $('get').href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
-    $('get').removeAttribute('download');
-    $('get').firstElementChild.innerHTML = '<b>Ouvrir dans Chrome</b><b lang="ar">افتح في Chrome</b>';
-  } else if (/Android/.test(ua)) {
-    // Le téléchargement part seul, une fois par visite : revenir sur la page ne le relance pas.
-    let done = false;
-    try { done = sessionStorage.getItem('parti') === '1'; sessionStorage.setItem('parti', '1'); } catch { /* stockage refusé */ }
-    if (!done && !location.host.endsWith('github.io')) setTimeout(() => $('get').click(), 900);
+  function drawInfo() {
+    const rows = [], row = (a, b) => rows.push((() => { const d = make('div'); d.append(make('dt', '', a), make('dd', '', b)); return d; })());
+    if (info) { row(t('near'), money(info.feeGrandTunis)); row(t('far'), money(info.feeOther)); if (info.freeDeliveryFrom) row(t('from', { p: money(info.freeDeliveryFrom) }), t('free')); }
+    row(t('pickup'), t('offered'));
+    if (info?.hours) row(t('hours'), info.hours);
+    if (info?.weeklyClosedDay != null) row(t('closed'), t('days').split(',')[info.weeklyClosedDay]);
+    $('fees').replaceChildren(...rows);
+    $('deposit').textContent = info?.depositFrom && info.depositPercent ? t('deposit', { p: money(info.depositFrom), n: info.depositPercent }) : '';
+    if (!info) return;
+    if (info.shopName) { all('[data-name]').forEach((e) => { e.textContent = info.shopName; }); }
+    const tel = (n) => n.replace(/\D/g, '').slice(-8), nice = (n) => '+216 ' + tel(n).replace(/(\d\d)(\d{3})(\d{3})/, '$1 $2 $3');
+    const web = (u) => /^https?:\/\//.test(u) ? u : null;
+    const links = [info.whatsapp && [t('whatsapp'), nice(info.whatsapp), 'https://wa.me/216' + tel(info.whatsapp)], info.phone && [t('phone'), nice(info.phone), 'tel:+216' + tel(info.phone)],
+      info.address && [t('findUs'), info.address, web(info.mapsUrl) ?? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(info.address)],
+      web(info.facebook) && ['Facebook', info.shopName, info.facebook], web(info.instagram) && ['Instagram', info.shopName, info.instagram]].filter(Boolean);
+    $('links').replaceChildren(...links.map(([k, v, u]) => { const li = make('li'), a = make('a'); a.href = u; const b = make('b'); b.append(make('bdi', '', v)); a.append(make('span', '', k), b); li.append(a); return li; }));
+    $('wait').hidden = true;
   }
-  if (!inside) $('get').addEventListener('click', started);
+  function draw() {
+    const root = document.documentElement; root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    all('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t); });
+    const b = $('lang'); b.textContent = lang === 'ar' ? 'Fr' : 'ع'; b.lang = lang === 'ar' ? 'fr' : 'ar'; b.setAttribute('aria-label', t('otherLang'));
+    $('box').setAttribute('aria-label', t('enter')); $('box').lang = lang;
+    drawShop(); drawInfo(); device();
+  }
+  $('lang').addEventListener('click', () => { lang = lang === 'ar' ? 'fr' : 'ar'; keep(LANG, lang); draw(); });
+
+  // Le store : des bandes entières, quelle que soit la largeur.
+  const awning = () => { const w = innerWidth, n = Math.max(8, Math.round(w / 62)), s = w / n; $('awn').setAttribute('viewBox', `0 0 ${w} 54`); $('awn').innerHTML = Array.from({ length: n + 1 }, (_, i) => `<path d="M${i * s} 0h${s + .5}v30a${s / 2} 22 0 0 1-${s} 0z" fill="${i % 2 ? '#fff' : '#f0cfc2'}"/>`).join('') + `<rect width="${w}" height="6" fill="#d9b5a4"/>`; };
+  addEventListener('resize', awning); awning();
+
+  // Le coffret s'ouvre ici : la boutique ne le montre pas une deuxième fois.
+  const seen = () => { try { sessionStorage.setItem('coffret', 'ouvert'); } catch { /* il se montrera encore */ } };
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-in]')) seen();
+    if (e.target.closest('[data-box]') && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault(); seen(); $('box').classList.add('open');
+      setTimeout(() => { location.href = '/app/'; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1150);
+    }
+  });
+  addEventListener('pageshow', () => $('box').classList.remove('open'));
+
+  // Le téléphone de la personne passe en premier.
+  const ua = navigator.userAgent, android = /Android/.test(ua), apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const inside = android && /FBAN|FBAV|FB_IAB|Instagram|musical_ly|TikTok|BytedanceWebview|Snapchat/i.test(ua);
+  document.body.classList.toggle('pc', !android && !apple);
+  if (apple) $('ways').prepend($('iphone'));
+  function device() {
+    if (!inside) return;
+    $('inside').hidden = false; $('get').removeAttribute('download'); $('get').textContent = t('chrome');
+    $('get').href = `intent://${location.host}/?installer#Intent;scheme=https;package=com.android.chrome;end`;
+  }
+  $('get').addEventListener('click', () => { if (!inside) $('state').textContent = t('started'); });
+  draw();
+  // Le lien « ?installer » : le téléchargement part seul, une fois par visite.
+  if (new URLSearchParams(location.search).has('installer')) {
+    $('application').scrollIntoView();
+    let done = false; try { done = sessionStorage.getItem('parti') === '1'; sessionStorage.setItem('parti', '1'); } catch { /* stockage refusé */ }
+    if (android && !inside && !done) setTimeout(() => $('get').click(), 900);
+  }
+
+  // La vraie vitrine. Le serveur gratuit peut dormir : une minute de patience, puis un deuxième essai.
+  const get = async (path) => { for (let i = 0; ; i++) try { const r = await fetch(API + path, { signal: AbortSignal.timeout(75000) }); if (!r.ok) throw r.status; return await r.json(); } catch (e) { if (i) throw e; } };
+  get('/catalog').then((x) => { shop = { products: [...x.products].sort((a, b) => b.available - a.available || b.featured - a.featured), boxSizes: x.boxSizes }; drawShop(); }).catch(() => {});
+  get('/settings').then((x) => { info = x; drawInfo(); }).catch(() => {});
 </script>
 </body>
 </html>
