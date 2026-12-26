@@ -1,0 +1,1 @@
+{"name": "Dartunis", "short_name": "Dartunis", "lang": "fr", "start_url": "/app/", "scope": "/app/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#ffffff", "icons": [{"src": "/app/icone.png", "sizes": "1024x1024", "type": "image/png"}]}

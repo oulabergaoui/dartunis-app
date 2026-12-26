@@ -36,6 +36,9 @@
   li::before { content: counter(n); width: 2.1rem; height: 2.1rem; display: grid; place-items: center; font-weight: 600; font-size: .88rem; line-height: 1; background: var(--honey); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%) }
   li [lang=ar] { display: block; color: var(--soft) }
   footer { margin-top: 1.6rem; font-size: .88rem; color: var(--soft) }
+  svg { vertical-align: -3px }
+  #web { margin-top: 1.4rem; text-align: center }
+  #web a { color: var(--ink); font-weight: 600 }
   [hidden] { display: none !important }
 </style>
 </head>
@@ -52,13 +55,22 @@
     <p>Cette page est ouverte dans une autre application, qui bloque le téléchargement. Touchez le bouton pour passer dans Chrome.</p>
     <p lang="ar">اضغط على الزر لفتح الصفحة في Chrome وتحميل التطبيق.</p>
   </div>
-  <div class="note" id="iphone" hidden>
-    <p>L’application existe pour Android. Elle n’est pas encore prête pour l’iPhone.</p>
-    <p lang="ar">التطبيق متوفر لهواتف أندرويد فقط حاليًا.</p>
-  </div>
-
   <a class="get" id="get" href="https://oulabergaoui.github.io/dartunis-app/dartunis.apk" download="dartunis.apk"><span><b>Télécharger l’application</b><b lang="ar">حمّل التطبيق</b></span></a>
   <p id="state" role="status">Android, 51 Mo. Gratuit.</p>
+
+  <section id="iphone" hidden>
+    <a class="get" href="/app/"><span><b>Ouvrir la boutique</b><b lang="ar">افتح المحل</b></span></a>
+    <div class="note" id="safari" hidden>
+      <p>Pour garder l’icône sur votre iPhone, ouvrez d’abord cette page dans <b>Safari</b> : touchez <b>⋯</b>, puis <b>Ouvrir dans le navigateur</b>.</p>
+      <p lang="ar">افتح هذه الصفحة في Safari أولاً.</p>
+    </div>
+    <h2>Garder Dartunis sur l’iPhone</h2>
+    <ol>
+      <li><div>Ouvrez la boutique, puis touchez <b>Partager</b> <svg width="17" height="20" viewBox="0 0 17 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 12.5V1.5M5 4.5l3.5-3.5L12 4.5M5 8H2v11h13V8h-3"/></svg> dans Safari.<span lang="ar">افتح المحل ثم اضغط على زر «مشاركة».</span></div></li>
+      <li><div>Touchez <b>Sur l’écran d’accueil</b>.<span lang="ar">اختر «إضافة إلى الشاشة الرئيسية».</span></div></li>
+      <li><div>Touchez <b>Ajouter</b>. L’icône s’ouvre comme une application. Créez votre compte depuis cette icône.<span lang="ar">اضغط على «إضافة»، ثم أنشئ حسابك من الأيقونة.</span></div></li>
+    </ol>
+  </section>
 
   <section id="how">
     <h2>Installer</h2>
@@ -68,6 +80,7 @@
       <li><div>Touchez <b>Installer</b>, et attendez la fin avant de quitter.<span lang="ar">اضغط على «تثبيت» وانتظر حتى يكتمل.</span></div></li>
     </ol>
   </section>
+  <p id="web"><a href="/app/">Commander sans installer</a> <span lang="ar">اطلب دون تثبيت</span></p>
   <footer>Paiement en espèces, à la livraison ou en boutique. Téléchargez l’application seulement depuis cette page.</footer>
 </main>
 <script>
@@ -76,7 +89,12 @@
   const ua = navigator.userAgent, $ = (id) => document.getElementById(id);
   const inside = /FBAN|FBAV|FB_IAB|Instagram|musical_ly|TikTok|BytedanceWebview|Snapchat/i.test(ua);
   const started = () => { $('state').textContent = 'Le téléchargement commence. Suivez les 3 étapes ci-dessous.'; };
-  if (/iPhone|iPad|iPod/.test(ua)) { $('iphone').hidden = false; $('get').hidden = $('state').hidden = $('how').hidden = true; }
+  // Un iPad récent se présente comme un Mac, mais son écran est tactile.
+  const apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (apple) {
+    $('iphone').hidden = false; $('safari').hidden = !inside;
+    $('get').hidden = $('state').hidden = $('how').hidden = $('web').hidden = true;
+  }
   else if (/Android/.test(ua) && inside) {
     $('inside').hidden = false;
     $('get').href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
