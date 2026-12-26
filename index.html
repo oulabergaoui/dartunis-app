@@ -209,12 +209,12 @@
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const keep = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
 
-  const fr = { otherLang: 'عرض الموقع بالعربية', kg: '{p} / kg', piece: '{p} la pièce', out: 'Épuisé pour le moment', see: 'Choisir', pieces: '{n} pièces', fewPieces: '{n} pièces', boxFrom: 'boîte à {p}',
+  const fr = { otherLang: 'عرض الموقع بالعربية', kg: '{p} / kg', piece: '{p} la pièce', litre: '{p} le litre', out: 'Épuisé pour le moment', see: 'Choisir', pieces: '{n} pièces', fewPieces: '{n} pièces', boxFrom: 'boîte à {p}',
     near: 'Grand Tunis', far: 'Autres gouvernorats', from: 'Dès {p} d’achats', free: 'Livraison offerte', pickup: 'Retrait en boutique', offered: 'Gratuit', hours: 'Horaires', closed: 'Jour de fermeture',
     deposit: 'À partir de {p}, la boutique demande un acompte de {n} % en espèces.', days: ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'],
     whatsapp: 'WhatsApp', phone: 'Téléphone', findUs: 'Adresse', soon: 'Les vitrines se préparent. Revenez bientôt.', started: 'Le téléchargement commence. Suivez les étapes ci-dessous.', chrome: 'Ouvrir dans Chrome', put: 'C’est installé : ouvrez l’icône Dartunis.', menu: 'Ouvrez le menu du navigateur (⋮), puis touchez « Installer l’application » ou « Ajouter à l’écran d’accueil ». Si l’icône Dartunis est déjà là, c’est fait.' };
   all('[data-t]').forEach((e) => { fr[e.dataset.t] ??= e.textContent; });
-  const ar = { otherLang: 'Afficher le site en français', kg: '{p} / كغ', piece: '{p} للقطعة', out: 'نفد حاليًا', see: 'اختر', pieces: '{n} قطعة', fewPieces: '{n} قطع', boxFrom: 'العلبة بـ {p}',
+  const ar = { otherLang: 'Afficher le site en français', kg: '{p} / كغ', piece: '{p} للقطعة', litre: '{p} للتر', out: 'نفد حاليًا', see: 'اختر', pieces: '{n} قطعة', fewPieces: '{n} قطع', boxFrom: 'العلبة بـ {p}',
     near: 'تونس الكبرى', far: 'بقية الولايات', from: 'ابتداءً من {p}', free: 'توصيل مجاني', pickup: 'الاستلام من المحل', offered: 'مجاني', hours: 'أوقات العمل', closed: 'يوم الراحة',
     deposit: 'ابتداءً من {p}، يطلب المحل تسبقة قدرها {n} % نقدًا.', days: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
     whatsapp: 'واتساب', phone: 'الهاتف', findUs: 'العنوان', soon: 'الواجهات قيد الإعداد. عد إلينا قريبًا.', started: 'بدأ التحميل. اتبع الخطوات أدناه.', chrome: 'افتح في Chrome', put: 'تم التثبيت: افتح أيقونة Dartunis.', menu: 'افتح قائمة المتصفح (⋮) ثم اضغط على «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». إن كانت أيقونة Dartunis موجودة فقد تم الأمر.', android: 'Android والحاسوب', file: 'أفضّل ملف Android (APK، 51 ميغا)',
@@ -247,7 +247,7 @@
       cup.innerHTML = CUP;
       const pic = make(p.imageUrl ? 'img' : 'i'); if (p.imageUrl) { pic.src = p.imageUrl; pic.alt = ''; }
       cup.append(pic);
-      const price = !p.available ? t('out') : p.price ? t(p.unit === 'kg' ? 'kg' : 'piece', { p: money(p.price) }) : '';
+      const price = !p.available ? t('out') : p.price ? t(p.unit === 'kg' ? 'kg' : p.perLitre ? 'litre' : 'piece', { p: money(p.price) }) : '';
       a.append(cup, make('span', 'n', say(p.name)), make('span', p.available ? 'p' : 'p out', price), make('span', 'see', t('see')));
       li.append(a); return li;
     }));
