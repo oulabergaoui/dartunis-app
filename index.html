@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dartunis, l’application</title>
+<meta name="description" content="Commandez vos douceurs et salés tunisiens. Paiement en espèces.">
+<meta property="og:title" content="Dartunis, l’application">
+<meta property="og:description" content="Commandez vos douceurs et salés tunisiens. Paiement en espèces.">
+<meta property="og:image" content="https://oulabergaoui.github.io/dartunis-app/partage.png">
+<meta name="theme-color" content="#fbf6f2">
+<link rel="icon" href="icone.png">
+<style>
+  @font-face { font-family: Rakkas; src: url(Rakkas-Regular.woff2); font-display: swap }
+  @font-face { font-family: Readex; src: url(ReadexPro-Regular.woff2); font-display: swap }
+  @font-face { font-family: Readex; font-weight: 600; src: url(ReadexPro-SemiBold.woff2); font-display: swap }
+  :root { --ink: #5a4640; --soft: #7d655d; --tint: #fbf6f2; --honey: #eed3c6; --caramel: #b98d7c; --lip: #d9b5a4 }
+  * { box-sizing: border-box; margin: 0 }
+  body { font: 400 16px/1.55 Readex, system-ui, sans-serif; color: var(--ink); background: #fff }
+  main { max-width: 26rem; margin: 0 auto; padding: 2.25rem 1.25rem 3rem }
+  header { text-align: center }
+  header img { width: 7.5rem; height: 7.5rem; border-radius: 1.6rem; display: block; margin: 0 auto 1rem }
+  h1 { font: 400 2.9rem/1 Rakkas, serif }
+  header p { color: var(--soft); margin-top: .5rem }
+  [lang=ar] { direction: rtl }
+  .get { display: block; margin: 1.6rem 0 0; padding: 5px; border-radius: 14px; background: var(--honey); box-shadow: 0 4px 0 var(--lip); color: var(--ink); text-align: center; text-decoration: none }
+  .get span { display: block; border: 1.5px dashed var(--caramel); border-radius: 10px; padding: .7rem 1rem }
+  .get b { display: block; font-weight: 600; font-size: 1.1rem }
+  .get:active { transform: translateY(4px); box-shadow: none }
+  .get:focus-visible, a:focus-visible { outline: 3px solid var(--caramel); outline-offset: 3px }
+  #state { min-height: 1.6rem; margin-top: .9rem; text-align: center; font-size: .92rem; color: var(--soft) }
+  .note { margin-top: 1.4rem; padding: 1rem 1.1rem; border-radius: 14px; background: var(--tint) }
+  h2 { font: 400 1.6rem/1.2 Rakkas, serif; margin: 1.9rem 0 .9rem }
+  ol { list-style: none; padding: 0; counter-reset: n }
+  li { counter-increment: n; display: grid; grid-template-columns: 2.1rem 1fr; gap: .8rem; padding: .85rem 0; border-top: 1px solid #efe3dc }
+  li::before { content: counter(n); width: 2.1rem; height: 2.1rem; display: grid; place-items: center; font-weight: 600; font-size: .88rem; line-height: 1; background: var(--honey); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%) }
+  li [lang=ar] { display: block; color: var(--soft) }
+  footer { margin-top: 1.6rem; font-size: .88rem; color: var(--soft) }
+  [hidden] { display: none !important }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icone.png" alt="" width="120" height="120">
+    <h1>Dartunis</h1>
+    <p>Sucré et salé tunisiens, à commander en quelques minutes</p>
+    <p lang="ar">حلو ومالح تونسي، اطلبه في دقائق</p>
+  </header>
+
+  <div class="note" id="inside" hidden>
+    <p>Cette page est ouverte dans une autre application, qui bloque le téléchargement. Touchez le bouton pour passer dans Chrome.</p>
+    <p lang="ar">اضغط على الزر لفتح الصفحة في Chrome وتحميل التطبيق.</p>
+  </div>
+  <div class="note" id="iphone" hidden>
+    <p>L’application existe pour Android. Elle n’est pas encore prête pour l’iPhone.</p>
+    <p lang="ar">التطبيق متوفر لهواتف أندرويد فقط حاليًا.</p>
+  </div>
+
+  <a class="get" id="get" href="dartunis.apk" download="dartunis.apk"><span><b>Télécharger l’application</b><b lang="ar">حمّل التطبيق</b></span></a>
+  <p id="state" role="status">Android, 51 Mo. Gratuit.</p>
+
+  <section id="how">
+    <h2>Installer</h2>
+    <ol>
+      <li><div>Quand le téléchargement finit, touchez <b>Ouvrir</b>. Sinon, cherchez <b>dartunis.apk</b> dans vos téléchargements.<span lang="ar">بعد انتهاء التحميل، اضغط على «فتح».</span></div></li>
+      <li><div>Android vous demande une autorisation la première fois : touchez <b>Paramètres</b>, puis <b>Autoriser</b>.<span lang="ar">إذا طلب الهاتف إذنًا، اضغط على «الإعدادات» ثم «السماح».</span></div></li>
+      <li><div>Touchez <b>Installer</b>, et attendez la fin avant de quitter.<span lang="ar">اضغط على «تثبيت» وانتظر حتى يكتمل.</span></div></li>
+    </ol>
+  </section>
+  <footer>Paiement en espèces, à la livraison ou en boutique. Téléchargez l’application seulement depuis cette page.</footer>
+</main>
+<script>
+  const ua = navigator.userAgent, $ = (id) => document.getElementById(id);
+  const inside = /FBAN|FBAV|FB_IAB|Instagram|musical_ly|TikTok|BytedanceWebview|Snapchat/i.test(ua);
+  const started = () => { $('state').textContent = 'Le téléchargement commence. Suivez les 3 étapes ci-dessous.'; };
+  if (/iPhone|iPad|iPod/.test(ua)) { $('iphone').hidden = false; $('get').hidden = $('state').hidden = $('how').hidden = true; }
+  else if (/Android/.test(ua) && inside) {
+    $('inside').hidden = false;
+    $('get').href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
+    $('get').removeAttribute('download');
+    $('get').firstElementChild.innerHTML = '<b>Ouvrir dans Chrome</b><b lang="ar">افتح في Chrome</b>';
+  } else if (/Android/.test(ua)) {
+    // Le téléchargement part seul, une fois par visite : revenir sur la page ne le relance pas.
+    let done = false;
+    try { done = sessionStorage.getItem('parti') === '1'; sessionStorage.setItem('parti', '1'); } catch { /* stockage refusé */ }
+    if (!done) setTimeout(() => $('get').click(), 900);
+  }
+  if (!inside) $('get').addEventListener('click', started);
+</script>
+</body>
+</html>
