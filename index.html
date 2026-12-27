@@ -66,20 +66,23 @@
   .shop { border-top: 1px solid var(--line) }
   .shop > .in { padding-block: 4rem 4.5rem }
   .head { display: grid; gap: .5rem; margin-bottom: 2.4rem }
-  .goods { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.4rem, 100%), 1fr)); gap: 2.4rem 1.2rem }
+  .goods { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1rem }
   .goods a { display: grid; gap: .15rem; text-decoration: none }
   .cup { width: 100%; aspect-ratio: 1; margin-bottom: .7rem; border-radius: 10px; overflow: hidden; background: var(--tint) }
-  .cup svg { display: none } .cup img, .cup i { display: block; width: 100%; height: 100%; object-fit: cover }
+  .cup img, .cup i { display: block; width: 100%; height: 100%; object-fit: cover }
   .goods .n { font: 600 1rem/1.4 Readex, sans-serif } [lang=ar] .goods .n { font: 600 1.15rem/1.5 Readex, sans-serif }
   .goods .p { color: var(--soft); min-height: 1.6em } .goods .out { color: var(--soft) }
   .goods .see { color: var(--caramel); text-decoration: underline; text-underline-offset: .3em; font-size: .95rem }
-  .goods.few { grid-template-columns: repeat(2, minmax(0, 19rem)); justify-content: start; column-gap: clamp(1.2rem, 7vw, 6rem) }
+  .kinds { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 4.5rem }
+  .kinds a { position: relative; display: block; border-radius: 14px; overflow: hidden; background: var(--tint); text-decoration: none; aspect-ratio: 1 }
+  .kinds img { width: 100%; height: 100%; object-fit: cover } .kinds a:hover img { opacity: .92 }
+  .kinds div { position: absolute; inset: auto .55rem .55rem; padding: .5rem .8rem .55rem; border-radius: 10px; background: #fffffff2; line-height: 1.35 } .kinds b { display: block; font-weight: 600 } .kinds span { color: var(--soft); font-size: .88rem }
   .more { margin-top: 2.6rem }
 
   .block > .in { padding-block: 4.5rem }
   .two { display: grid; gap: 2.4rem; align-items: center }
   .two .txt { display: grid; gap: 1.2rem; justify-items: start }
-  .sizes { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .7rem } .sizes li { padding: .5rem 1.1rem; border-radius: 12px; background: var(--wall) } .sizes b { font-weight: 600 }
+  .sizes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; width: 100%; max-width: 27rem } .sizes li { padding: .7rem .4rem; border-radius: 12px; background: var(--wall); text-align: center; font-size: .92rem; line-height: 1.45 } .sizes b { display: block; font-weight: 600; font-size: 1rem }
 
   .steps { background: var(--tint) }
   .steps ol { list-style: none; padding: 0; counter-reset: n; display: grid; gap: 2.2rem }
@@ -104,21 +107,21 @@
   .links { list-style: none; padding: 0; display: grid; gap: .8rem }
   .links a { display: grid; gap: .1rem; padding: 1rem 1.2rem; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1.5px var(--door); text-decoration: none } .links a:hover { background: var(--tint) }
   .links span { color: var(--soft); font-size: .95rem } .links b { font-weight: 600; font-size: 1.1rem }
-  footer { border-top: 1px solid var(--line) } footer .in { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; padding-block: 1.6rem 2.2rem; color: var(--soft); font-size: .95rem } footer span { margin-inline-end: auto }
+  footer { border-top: 1px solid var(--line) } footer .in { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; align-items: center; padding-block: 1.6rem 2.2rem; color: var(--soft); font-size: .95rem } footer span { margin-inline-end: auto } @media (max-width: 26rem) { footer span { width: 100% } }
 
   @media (min-width: 52rem) {
     .top nav { display: flex }
     .hero .in { grid-template-columns: 1.1fr .9fr; gap: 3rem; padding-block: 3.6rem 4rem }
-    .goods { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)) }
+    .goods, .kinds { grid-template-columns: repeat(4, 1fr); gap: 1.5rem }
     .two { grid-template-columns: 1fr 1fr; gap: 5rem } .two.flip > :first-child { order: 2 }
     .steps ol { grid-template-columns: repeat(3, 1fr); gap: 2.2rem } .steps li { grid-template-columns: 1fr; align-content: start } 
-    .shop .in:has(.few) { display: grid; grid-template-columns: 1fr 1.7fr; grid-template-rows: auto 1fr; column-gap: 4rem } .shop .in:has(.few) .goods { grid-area: 1 / 2 / 3; justify-content: end } .shop .in:has(.few) .head { align-self: end } .shop .in:has(.few) .more { margin: 0 }
     .steps figure { border-radius: 28px; border-width: 8px }
     .links { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)) }
     .block > .in, .shop > .in { padding-block: 5.5rem } .shop > .in { padding-top: 6.6rem }
     .pc .scan { display: flex; gap: 1.6rem; align-items: center }
   }
-  @media (max-width: 26rem) { .top .btn { display: none } .acts .btn { width: 100% } .acts { width: 100% } }
+  @media (max-width: 51.99rem) { .goods li:nth-child(n+5) { display: none } }
+  @media (max-width: 26rem) { .top .btn { display: none } .acts .btn, .more .btn, .txt > .btn, #put { width: 100% } .acts { width: 100% } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important } }
 </style>
 </head>
@@ -134,7 +137,7 @@
   <section class="hero"><div class="in">
     <div class="say">
       <h1 data-t="h1">Remplissez votre coffret de douceurs tunisiennes</h1>
-      <p class="lead" data-t="lead">Choisissez au kilo ou pièce par pièce, et commandez en quelques minutes. Livraison ou retrait en boutique, paiement en espèces.</p>
+      <p class="lead" data-t="lead">Sucré et salé, au kilo, à la pièce ou en coffret. Commandez en quelques minutes, livraison ou retrait en boutique, paiement en espèces.</p>
       <div class="acts"><a class="btn" href="/app/" data-box data-t="enter">Entrer dans la boutique</a><a class="btn plain" href="#application" data-t="install">Installer l’application</a></div>
     </div>
     <button class="box" id="box" type="button" data-box aria-label="Entrer dans la boutique"><img src="site/ouvert.webp" alt="" width="840" height="840"><img class="lid" src="site/ferme.webp" alt="" width="840" height="840" fetchpriority="high"></button>
@@ -142,7 +145,9 @@
 
   <div class="awn" aria-hidden="true"><svg id="awn"></svg></div>
   <section class="shop" id="vitrine"><div class="in">
-    <div class="head"><h2 data-t="shopTitle">Dans la vitrine</h2><p class="lead" data-t="shopText">Touchez une douceur pour choisir votre quantité.</p></div>
+    <div id="kindsBlock" hidden><div class="head"><h2 data-t="kindsTitle">Que voulez-vous goûter ?</h2><p class="lead" data-t="kindsText">Touchez une catégorie pour voir tous ses produits.</p></div>
+    <ul class="kinds" id="kinds"></ul></div>
+    <div class="head"><h2 data-t="shopTitle">Dans la vitrine</h2><p class="lead" data-t="shopText">Touchez un produit pour choisir votre quantité.</p></div>
     <ul class="goods" id="goods"></ul>
     <p class="more"><a class="btn" href="/app/" data-in data-t="all">Voir toute la boutique</a></p>
   </div></section>
@@ -209,17 +214,17 @@
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const keep = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
 
-  const fr = { otherLang: 'عرض الموقع بالعربية', kg: '{p} / kg', piece: '{p} la pièce', litre: '{p} le litre', out: 'Épuisé pour le moment', see: 'Choisir', pieces: '{n} pièces', fewPieces: '{n} pièces', boxFrom: 'boîte à {p}',
+  const fr = { otherLang: 'عرض الموقع بالعربية', kg: '{p} / kg', piece: '{p} la pièce', litre: '{p} le litre', out: 'Épuisé pour le moment', see: 'Choisir', choices: '{n} choix', from1: 'Dès {p}', count: '{n} produits', count1: '1 produit', order: '{k}, à commander', before: '{n} jours avant', rest: 'Pour le lendemain', until: 'avant {n} h', pieces: '{n} pièces', fewPieces: '{n} pièces', boxFrom: 'boîte à {p}',
     near: 'Grand Tunis', far: 'Autres gouvernorats', from: 'Dès {p} d’achats', free: 'Livraison offerte', pickup: 'Retrait en boutique', offered: 'Gratuit', hours: 'Horaires', closed: 'Jour de fermeture',
     deposit: 'À partir de {p}, la boutique demande un acompte de {n} % en espèces.', days: ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'],
-    whatsapp: 'WhatsApp', phone: 'Téléphone', findUs: 'Adresse', soon: 'Les vitrines se préparent. Revenez bientôt.', started: 'Le téléchargement commence. Suivez les étapes ci-dessous.', chrome: 'Ouvrir dans Chrome', put: 'C’est installé : ouvrez l’icône Dartunis.', menu: 'Ouvrez le menu du navigateur (⋮), puis touchez « Installer l’application » ou « Ajouter à l’écran d’accueil ». Si l’icône Dartunis est déjà là, c’est fait.' };
+    whatsapp: 'WhatsApp', phone: 'Téléphone', findUs: 'Adresse', soon: 'Les vitrines se préparent. Revenez bientôt.', started: 'Le téléchargement commence. Suivez les étapes ci-dessous.', chrome: 'Ouvrir dans Chrome', put: 'C’est installé : ouvrez l’icône de la boutique.', menu: 'Ouvrez le menu du navigateur (⋮), puis touchez « Installer l’application » ou « Ajouter à l’écran d’accueil ». Si l’icône Dartunis est déjà là, c’est fait.' };
   all('[data-t]').forEach((e) => { fr[e.dataset.t] ??= e.textContent; });
-  const ar = { otherLang: 'Afficher le site en français', kg: '{p} / كغ', piece: '{p} للقطعة', litre: '{p} للتر', out: 'نفد حاليًا', see: 'اختر', pieces: '{n} قطعة', fewPieces: '{n} قطع', boxFrom: 'العلبة بـ {p}',
+  const ar = { otherLang: 'Afficher le site en français', kg: '{p} / كغ', piece: '{p} للقطعة', litre: '{p} للتر', out: 'نفد حاليًا', see: 'اختر', choices: '{n} أنواع', from1: 'ابتداءً من {p}', count: '{n} منتجات', count1: 'منتج واحد', order: '{k}، الطلب', before: 'قبل {n} أيام', rest: 'للغد، الطلب', until: 'قبل الساعة {n}', pieces: '{n} قطعة', fewPieces: '{n} قطع', boxFrom: 'العلبة بـ {p}',
     near: 'تونس الكبرى', far: 'بقية الولايات', from: 'ابتداءً من {p}', free: 'توصيل مجاني', pickup: 'الاستلام من المحل', offered: 'مجاني', hours: 'أوقات العمل', closed: 'يوم الراحة',
     deposit: 'ابتداءً من {p}، يطلب المحل تسبقة قدرها {n} % نقدًا.', days: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
-    whatsapp: 'واتساب', phone: 'الهاتف', findUs: 'العنوان', soon: 'الواجهات قيد الإعداد. عد إلينا قريبًا.', started: 'بدأ التحميل. اتبع الخطوات أدناه.', chrome: 'افتح في Chrome', put: 'تم التثبيت: افتح أيقونة Dartunis.', menu: 'افتح قائمة المتصفح (⋮) ثم اضغط على «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». إن كانت أيقونة Dartunis موجودة فقد تم الأمر.', android: 'Android والحاسوب', file: 'أفضّل ملف Android (APK، 51 ميغا)',
-    navShop: 'الواجهة', navHow: 'كيف تطلب', navFees: 'التوصيل', navContact: 'اتصل بنا', open: 'افتح المحل', h1: 'املأ علبتك بحلويات تونسية', lead: 'اختر بالكيلو أو قطعة بقطعة، واطلب في دقائق. توصيل أو استلام من المحل، والدفع نقدًا.',
-    enter: 'ادخل إلى المحل', install: 'ثبّت التطبيق', shopTitle: 'في الواجهة', shopText: 'المس الحلوى لاختيار الكمية.', all: 'عرض كل المحل', boxTitle: 'علبة، قطعة بقطعة', boxText: 'تضع كل قطعة في العلبة بنفسك، ويتغير السعر مع كل قطعة.', boxGo: 'املأ علبتي',
+    whatsapp: 'واتساب', phone: 'الهاتف', findUs: 'العنوان', soon: 'الواجهات قيد الإعداد. عد إلينا قريبًا.', started: 'بدأ التحميل. اتبع الخطوات أدناه.', chrome: 'افتح في Chrome', put: 'تم التثبيت: افتح أيقونة المحل.', menu: 'افتح قائمة المتصفح (⋮) ثم اضغط على «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». إن كانت أيقونة Dartunis موجودة فقد تم الأمر.', android: 'Android والحاسوب', file: 'أفضّل ملف Android (APK، 51 ميغا)',
+    navShop: 'الواجهة', navHow: 'كيف تطلب', navFees: 'التوصيل', navContact: 'اتصل بنا', open: 'افتح المحل', h1: 'املأ علبتك بحلويات تونسية', lead: 'حلو ومالح، بالكيلو أو بالقطعة أو في علبة. اطلب في دقائق، مع التوصيل أو الاستلام من المحل، والدفع نقدًا.',
+    enter: 'ادخل إلى المحل', install: 'ثبّت التطبيق', shopTitle: 'في الواجهة', kindsTitle: 'ماذا تشتهي اليوم؟', kindsText: 'المس صنفًا لترى كل منتجاته.', shopText: 'المس منتجًا لاختيار الكمية.', all: 'عرض كل المحل', boxTitle: 'علبة، قطعة بقطعة', boxText: 'تضع كل قطعة في العلبة بنفسك، ويتغير السعر مع كل قطعة.', boxGo: 'املأ علبتي',
     howTitle: 'اطلب في ثلاث خطوات', s1: 'اختر', s1t: 'بالكيلو أو بالقطعة أو في علبة.', s2: 'حدّد اليوم والساعة', s2t: 'يوصل لك المحل الطلبية، أو تأتي لاستلامها.', s3: 'تابع طلبيتك، ثم ادفع نقدًا', s3t: 'ترى متى يؤكد المحل طلبيتك ومتى يحضّرها. لا نطلب أي بطاقة.',
     feesTitle: 'التوصيل والدفع', feesText: 'الدفع نقدًا، عند التوصيل أو في المحل.', appTitle: 'احتفظ بالمحل في هاتفك', appText: 'التطبيق مجاني. حسابك هو نفسه في الموقع وفي التطبيق.', scan: 'امسح هذا الرمز بهاتفك.',
     inside: 'فيسبوك وإنستغرام يمنعان التثبيت. الزر يفتح هذه الصفحة في Chrome.', get: 'حمّل الملف', size: 'لا شيء للتحميل. تصلك إشعارات عند تقدم طلبيتك.', a1: 'بعد انتهاء التحميل، اضغط على «فتح».', a2: 'في المرة الأولى يطلب الهاتف إذنًا: اضغط على «الإعدادات» ثم «السماح».', a3: 'اضغط على «تثبيت».',
@@ -236,29 +241,52 @@
   // En attendant le serveur : les douceurs sans leur prix. Le serveur donne ensuite la vraie vitrine.
   let shop = { products: [{ id: 'a1d3c2de-b2ba-427f-b6bc-3aa7755d3615', name: { fr: 'Zouza caramel', ar: 'زوزة بالكرامال' }, imageUrl: 'site/zouza.webp', available: true }, { id: 'd0c2c920-cc5a-4dc8-86c6-57c481ff7c4b', name: { fr: 'Sablé', ar: 'سابلي بمعجون الاجاص' }, imageUrl: 'site/sable.webp', available: true }], boxSizes: [{ pieces: 9 }, { pieces: 16 }, { pieces: 25 }] };
   let info = null;
-  const CUP = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46.5" fill="#fff" stroke="#e0bfae" stroke-width="5" stroke-dasharray="3.2 2.043"/></svg>';
 
+  /** Quatre idées, huit sur un grand écran s'il y a de quoi : une de chaque catégorie à tour de rôle. Les variantes d'un groupe comptent pour une. */
+  function ideas(kinds) {
+    const all = (list) => {
+      const seen = new Set();
+      return list.filter((p) => p.available).concat(list.filter((p) => !p.available)).flatMap((p) => {
+        const group = (shop.groups ?? []).find((g) => g.id === p.groupId), mates = group ? list.filter((x) => x.groupId === group.id) : [];
+        if (mates.length < 2) return [{ p }];
+        if (seen.has(group.id)) return [];
+        seen.add(group.id); return [{ p: mates.find((x) => x.available && x.imageUrl) ?? p, group, n: mates.length }];
+      });
+    };
+    const rows = (kinds.length ? kinds.map((x) => x.list) : [shop.products]).map(all), out = [];
+    for (let i = 0; out.length < 8 && rows.some((r) => r[i]); i++) for (const r of rows) if (r[i] && out.length < 8) out.push(r[i]);
+    return out.length < 8 ? out.slice(0, out.length - out.length % 4 || out.length) : out;
+  }
   function drawShop() {
-    const list = shop.products.slice(0, 8), ul = $('goods');
-    ul.classList.toggle('few', list.length > 0 && list.length < 3);
-    ul.replaceChildren(...list.map((p) => {
-      const li = make('li'), a = make('a'), cup = make('div', 'cup');
-      a.href = '/app/produit/' + encodeURIComponent(p.id); a.dataset.in = '';
-      cup.innerHTML = CUP;
-      const pic = make(p.imageUrl ? 'img' : 'i'); if (p.imageUrl) { pic.src = p.imageUrl; pic.alt = ''; }
+    const kinds = (shop.categories ?? []).map((k) => ({ k, list: shop.products.filter((p) => p.categoryId === k.id) })).filter((x) => x.list.length);
+    $('kindsBlock').hidden = kinds.length < 2;
+    $('kinds').replaceChildren(...kinds.slice(0, 8).map(({ k, list }) => {
+      const li = make('li'), a = make('a'), text = make('div'), photo = list.find((p) => p.available && p.imageUrl) ?? list.find((p) => p.imageUrl);
+      a.href = '/app/carte?categorie=' + encodeURIComponent(k.id); a.dataset.in = '';
+      if (photo) { const img = make('img'); img.src = photo.imageUrl; img.alt = ''; img.loading = 'lazy'; a.append(img); }
+      text.append(make('b', '', say(k.name)), make('span', '', list.length === 1 ? t('count1') : t('count', { n: list.length })));
+      a.append(text); li.append(a); return li;
+    }));
+    const list = ideas(kinds), ul = $('goods');
+    ul.replaceChildren(...list.map(({ p, group, n }) => {
+      const li = make('li'), a = make('a'), cup = make('div', 'cup'), photo = group?.imageUrl ?? p.imageUrl;
+      a.href = (group ? '/app/groupe/' : '/app/produit/') + encodeURIComponent((group ?? p).id); a.dataset.in = '';
+      const pic = make(photo ? 'img' : 'i'); if (photo) { pic.src = photo; pic.alt = ''; }
       cup.append(pic);
       const price = !p.available ? t('out') : p.price ? t(p.unit === 'kg' ? 'kg' : p.perLitre ? 'litre' : 'piece', { p: money(p.price) }) : '';
-      a.append(cup, make('span', 'n', say(p.name)), make('span', p.available ? 'p' : 'p out', price), make('span', 'see', t('see')));
+      a.append(cup, make('span', 'n', say((group ?? p).name)), make('span', p.available ? 'p' : 'p out', price), make('span', 'see', group ? t('choices', { n }) : t('see')));
       li.append(a); return li;
     }));
     if (!list.length) ul.replaceChildren(make('li', '', t('soon')));
-    $('sizes').replaceChildren(...shop.boxSizes.map((s) => { const li = make('li'); li.append(make('b', '', t(s.pieces > 10 ? 'pieces' : 'fewPieces', { n: s.pieces })), s.price ? (lang === 'ar' ? '، ' : ', ') + t('boxFrom', { p: money(s.price) }) : ''); return li; }));
+    $('sizes').replaceChildren(...shop.boxSizes.map((s) => { const li = make('li'); li.append(make('b', '', t(s.pieces > 10 ? 'pieces' : 'fewPieces', { n: s.pieces })), s.price ? t('boxFrom', { p: money(s.price) }) : ''); return li; }));
   }
   function drawInfo() {
     const rows = [], row = (a, b) => rows.push((() => { const d = make('div'); d.append(make('dt', '', a), make('dd', '', b)); return d; })());
     if (info) { row(t('near'), money(info.feeGrandTunis)); row(t('far'), money(info.feeOther)); if (info.freeDeliveryFrom) row(t('from', { p: money(info.freeDeliveryFrom) }), t('free')); }
     row(t('pickup'), t('offered'));
     if (info?.hours) row(t('hours'), info.hours);
+    for (const k of (shop.categories ?? [])) if (k.noticeDays > 1 && shop.products.some((p) => p.categoryId === k.id)) row(t('order', { k: say(k.name) }), lang === 'ar' && k.noticeDays === 2 ? 'قبل يومين' : t('before', { n: k.noticeDays }));
+    if (info?.eveningHour) row(t('rest'), t('until', { n: info.eveningHour }));
     if (info?.weeklyClosedDay != null) row(t('closed'), t('days').split(',')[info.weeklyClosedDay]);
     $('fees').replaceChildren(...rows);
     $('deposit').textContent = info?.depositFrom && info.depositPercent ? t('deposit', { p: money(info.depositFrom), n: info.depositPercent }) : '';
@@ -324,7 +352,7 @@
 
   // La vraie vitrine. Le serveur gratuit peut dormir : une minute de patience, puis un deuxième essai.
   const get = async (path) => { for (let i = 0; ; i++) try { const r = await fetch(API + path, { signal: AbortSignal.timeout(75000) }); if (!r.ok) throw r.status; return await r.json(); } catch (e) { if (i) throw e; } };
-  get('/catalog').then((x) => { shop = { products: [...x.products].sort((a, b) => b.available - a.available || b.featured - a.featured), boxSizes: x.boxSizes }; drawShop(); goInstall(); }).catch(() => {});
+  get('/catalog').then((x) => { shop = x; drawShop(); drawInfo(); goInstall(); }).catch(() => {});
   get('/settings').then((x) => { info = x; drawInfo(); goInstall(); }).catch(() => {});
 </script>
 </body>
