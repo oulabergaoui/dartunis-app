@@ -350,10 +350,13 @@
   for (const e of ['touchstart', 'wheel', 'keydown']) addEventListener(e, () => { aim = false; }, { passive: true, once: true });
   goInstall(); addEventListener('load', goInstall);
 
-  // La vraie vitrine. Le serveur gratuit peut dormir : une minute de patience, puis un deuxième essai.
+  // D'abord la copie gardée ici (outils/vitrine.py), tout de suite. Puis la vraie vitrine : le serveur gratuit peut dormir, une minute de patience et un deuxième essai.
+  let real = false, near = new Set();
+  const copy = fetch('/vitrine/boutique.json').then((r) => r.json()).then((x) => { near = new Set(x.photos); if (real) return; shop = x.catalog; info ??= x.settings; drawShop(); drawInfo(); goInstall(); }).catch(() => {});
+  const nearer = (x) => { const k = /\/images\/([0-9a-f-]{36})\.\w+$/.exec(x.imageUrl ?? '')?.[1]; return near.has(k) ? { ...x, imageUrl: `/vitrine/${k}.webp` } : x; };
   const get = async (path) => { for (let i = 0; ; i++) try { const r = await fetch(API + path, { signal: AbortSignal.timeout(75000) }); if (!r.ok) throw r.status; return await r.json(); } catch (e) { if (i) throw e; } };
-  get('/catalog').then((x) => { shop = x; drawShop(); drawInfo(); goInstall(); }).catch(() => {});
-  get('/settings').then((x) => { info = x; drawInfo(); goInstall(); }).catch(() => {});
+  get('/catalog').then(async (x) => { await copy; real = true; shop = { ...x, products: x.products.map(nearer), groups: x.groups.map(nearer) }; drawShop(); drawInfo(); goInstall(); }).catch(() => {});
+  get('/settings').then(async (x) => { await copy; info = x; drawInfo(); goInstall(); }).catch(() => {});
 </script>
 </body>
 </html>
