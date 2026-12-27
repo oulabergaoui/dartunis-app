@@ -48,7 +48,7 @@
   .name img { width: 2.6rem; height: 2.6rem; border-radius: .7rem }
   .name b { font: 400 1.6rem/1 Rakkas, serif; unicode-bidi: isolate; direction: ltr }
   .top nav { display: none; gap: 1.6rem } .top nav a { text-decoration: none; padding: .5rem 0 } .top nav a:hover { text-decoration: underline; text-underline-offset: .35em; text-decoration-color: var(--lip) }
-  #lang { min-width: 2.75rem; min-height: 2.75rem; border: 1.5px solid var(--door); border-radius: 12px; background: #fff; color: inherit; font: 600 1rem/1 Readex, sans-serif; cursor: pointer }
+  #lang { flex: none; padding: 0 .85rem; min-height: 2.75rem; border: 1.5px solid var(--door); border-radius: 12px; background: #fdeef0; color: inherit; font: 600 1rem/1 Readex, sans-serif; cursor: pointer } #lang:lang(ar) { font-size: 1.2rem }
   .top .btn { min-height: 2.75rem; padding: .3rem 1.1rem; font-size: .95rem; border-radius: 10px }
 
   /* Accueil : la toile rayée du coffret */
@@ -126,7 +126,7 @@
 <header class="top"><div class="in">
   <a class="name" href="#haut"><img src="icone.png" alt="" width="42" height="42"><b data-name>دار MIMA</b></a>
   <nav><a href="#vitrine" data-t="navShop">La vitrine</a><a href="#commander" data-t="navHow">Commander</a><a href="#livraison" data-t="navFees">Livraison</a><a href="#contact" data-t="navContact">Contact</a></nav>
-  <button id="lang" type="button" lang="ar" aria-label="عرض الموقع بالعربية">ع</button>
+  <button id="lang" type="button" lang="ar" aria-label="عرض الموقع بالعربية">عربية</button>
   <a class="btn" href="/app/" data-in data-t="open">Ouvrir la boutique</a>
 </div></header>
 
@@ -275,7 +275,7 @@
   function draw() {
     const root = document.documentElement; root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
     all('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t); });
-    const b = $('lang'); b.textContent = lang === 'ar' ? 'Fr' : 'ع'; b.lang = lang === 'ar' ? 'fr' : 'ar'; b.setAttribute('aria-label', t('otherLang'));
+    const b = $('lang'); b.textContent = lang === 'ar' ? 'Français' : 'عربية'; b.lang = lang === 'ar' ? 'fr' : 'ar'; b.setAttribute('aria-label', t('otherLang'));
     $('box').setAttribute('aria-label', t('enter')); $('box').lang = lang;
     drawShop(); drawInfo(); device();
   }
