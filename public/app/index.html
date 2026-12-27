@@ -28,7 +28,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="same-origin">
 <script>
 /* Lu par frontend/shared/src/pwa/pwa.web.ts. Le navigateur propose l'installation avant que l'application soit chargée : on garde sa question. */
-var DARTUNIS = { version: '4e0d5d0c9b75', question: null };
+var DARTUNIS = { version: 'f3078024c859', question: null };
 addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); DARTUNIS.question = e; });
 /* Une page rechargée : 404.html l'a envoyée ici avec son adresse. */
 (function () { var p = new URLSearchParams(location.search).get('p'); if (p && p.indexOf('/app/') === 0 && p.indexOf('//') !== 0) history.replaceState(null, '', p); })();
@@ -40,6 +40,6 @@ addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); DARTU
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/app/_expo/static/js/web/__common-a11b44aeb55fa633ec013340d1a32303.js" defer></script><script src="/app/_expo/static/js/web/entry-506e2614381116dbc22f046f68abe4ed.js" defer></script>
+  <script src="/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/app/_expo/static/js/web/__common-90ae65bd472e2f3f2a474c49923f12ec.js" defer></script><script src="/app/_expo/static/js/web/entry-15f01d5bdcc666154a68fd67049d08f4.js" defer></script>
 </body>
 </html>
