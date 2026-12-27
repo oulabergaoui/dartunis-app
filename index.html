@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icone-180.png"><link rel="icon" type="image/png" href="/icone-48.png">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="دار MIMA 👌">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="دار MIMA">
 <script>/* Le navigateur propose l'installation très tôt : on garde sa question pour le bouton. */ let question = null; addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); question = e; });</script>
 <link rel="preload" href="Rakkas-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -45,7 +45,7 @@
   .top { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line) }
   .top .in { display: flex; align-items: center; gap: 1.6rem; min-height: 4.2rem }
   .name { display: flex; align-items: center; gap: .7rem; text-decoration: none; margin-inline-end: auto }
-  .name img { width: 2.6rem; height: 2.6rem; border-radius: .7rem }
+  .name img { width: auto; height: 3.1rem }
   .name b { white-space: nowrap; font: 400 clamp(1.15rem, 5.4vw, 1.6rem)/1 Rakkas, serif; unicode-bidi: isolate; direction: ltr }
   .top nav { display: none; gap: 1.6rem } .top nav a { text-decoration: none; padding: .5rem 0 } .top nav a:hover { text-decoration: underline; text-underline-offset: .35em; text-decoration-color: var(--lip) }
   #lang { flex: none; padding: 0 .85rem; min-height: 2.75rem; border: 1.5px solid var(--door); border-radius: 12px; background: #fdeef0; color: inherit; font: 600 1rem/1 Readex, sans-serif; cursor: pointer } #lang:lang(ar) { font-size: 1.2rem }
@@ -127,7 +127,7 @@
 </head>
 <body>
 <header class="top"><div class="in">
-  <a class="name" href="#haut"><img src="icone.png" alt="" width="42" height="42"><b data-name dir="ltr">دار MIMA 👌</b></a>
+  <a class="name" href="#haut"><img src="site/mima.webp" alt="" width="47" height="50"><b data-name dir="ltr">دار MIMA</b></a>
   <nav><a href="#vitrine" data-t="navShop">La vitrine</a><a href="#commander" data-t="navHow">Commander</a><a href="#livraison" data-t="navFees">Livraison</a><a href="#contact" data-t="navContact">Contact</a></nav>
   <button id="lang" type="button" lang="ar" aria-label="عرض الموقع بالعربية">عربية</button>
   <a class="btn" href="/app/" data-in data-t="open">Ouvrir la boutique</a>
@@ -205,7 +205,7 @@
     <ul class="links" id="links"></ul>
   </div></section>
 </main>
-<footer><div class="in"><span><bdi data-name dir="ltr">دار MIMA 👌</bdi></span><a href="/app/conditions" data-in data-t="terms">Conditions de vente</a><a href="/app/confidentialite" data-in data-t="privacy">Confidentialité</a></div></footer>
+<footer><div class="in"><span><bdi data-name dir="ltr">دار MIMA</bdi></span><a href="/app/conditions" data-in data-t="terms">Conditions de vente</a><a href="/app/confidentialite" data-in data-t="privacy">Confidentialité</a></div></footer>
 
 <script>
   if (location.host.endsWith('github.io')) location.replace('https://dartunis.onrender.com/');
