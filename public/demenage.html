@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>دار MIMA</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(90deg, #fff 0 44px, #fbf6f3 44px 88px); color: #3f2e2a; font: 400 17px/1.6 'Readex Pro', system-ui, sans-serif; text-align: center }
+  main { width: min(24rem, 100% - 3rem); padding: 2rem 0 }
+  img { width: 116px; height: 116px; border-radius: 28px; display: block; margin: 0 auto 1.2rem }
+  h1 { font-size: 1.5rem; line-height: 1.4; margin: 0 0 .4rem }
+  p { margin: 0 0 1.3rem; color: #7a655e }
+  a { display: block; padding: .85rem 1rem; border-radius: 12px; background: #b4566a; color: #fff; font-weight: 600; text-decoration: none }
+  ol { margin: 1.6rem 0 0; padding: 0; list-style: none; text-align: start } li { padding: .7rem 0; border-top: 1px solid #efe3dc }
+  small { display: block; margin-top: 1.6rem; direction: ltr; color: #7a655e }
+</style>
+</head>
+<body>
+<main>
+  <img src="/icone-192.png" alt="">
+  <h1>عندنا تطبيق جديد</h1>
+  <p>هذا القديم توقّف. ثبّت الجديد، حسابك وطلبياتك في مكانهم.</p>
+  <a id="go" href="https://darmima.onrender.com/app/">افتح الجديد وثبّته</a>
+  <ol>
+    <li>1. اضغط على الزر، ثم على «ثبّت التطبيق».</li>
+    <li>2. ادخل بنفس رقم هاتفك ونفس كلمة السر.</li>
+    <li>3. احذف هذا التطبيق القديم من هاتفك.</li>
+  </ol>
+  <small>L’application a changé d’adresse. Installez la nouvelle, connectez-vous avec le même numéro et le même mot de passe, puis supprimez celle-ci.</small>
+</main>
+<script>
+  // Sur Android, l'installation se fait dans Chrome lui-même.
+  if (/Android/.test(navigator.userAgent)) document.getElementById('go').href = 'intent://' + 'https://darmima.onrender.com'.replace('https://', '') + '/app/#Intent;scheme=https;package=com.android.chrome;end';
+</script>
+</body>
+</html>

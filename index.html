@@ -208,7 +208,7 @@
 <footer><div class="in"><span><bdi data-name dir="rtl">دار MIMA</bdi></span><a href="/app/conditions" data-in data-t="terms">Conditions de vente</a><a href="/app/confidentialite" data-in data-t="privacy">Confidentialité</a></div></footer>
 
 <script>
-  if (location.host.endsWith('github.io')) location.replace('https://darmima.onrender.com/');
+  if (location.host.endsWith('github.io') || location.host === 'dartunis.onrender.com') location.replace('https://darmima.onrender.com/');
   const API = 'https://dartunis-api-kubr.onrender.com/v1';
   const $ = (id) => document.getElementById(id), all = (q) => document.querySelectorAll(q);
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };

@@ -28,8 +28,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="دار MIMA">
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="same-origin">
 <script>
+/* Ancienne adresse. */
+if (location.host === 'dartunis.onrender.com') location.replace(matchMedia('(display-mode: standalone)').matches || navigator.standalone === true ? '/demenage.html' : 'https://darmima.onrender.com' + location.pathname + location.search);
 /* Lu par frontend/shared/src/pwa/pwa.web.ts. Le navigateur propose l'installation avant que l'application soit chargée : on garde sa question. */
-var DARTUNIS = { version: '61328bb15751', question: null };
+var DARTUNIS = { version: '0ef197af8bd2', question: null };
 addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); DARTUNIS.question = e; });
 /* Une page rechargée : 404.html l'a envoyée ici avec son adresse. */
 (function () { var p = new URLSearchParams(location.search).get('p'); if (p && p.indexOf('/app/') === 0 && p.indexOf('//') !== 0) history.replaceState(null, '', p); })();
