@@ -3,7 +3,7 @@
  "name": "Dartunis Admin",
  "short_name": "Admin",
  "lang": "fr",
- "dir": "auto",
+ "dir": "ltr",
  "start_url": "/",
  "scope": "/",
  "display": "standalone",
