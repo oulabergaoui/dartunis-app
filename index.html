@@ -188,10 +188,6 @@
         <div class="note" id="inside" hidden data-t="inside">Facebook et Instagram bloquent l’installation. Le bouton ouvre cette page dans Chrome.</div>
         <button class="btn" id="put" type="button" data-t="install">Installer l’application</button>
         <p class="fine" id="state" role="status" data-t="size">Rien à télécharger. Vous recevez une notification quand votre commande avance.</p>
-        <details><summary data-t="file">Je préfère le fichier Android (APK, 51 Mo)</summary>
-          <p><a class="btn plain" id="get" href="https://oulabergaoui.github.io/dartunis-app/dartunis.apk" download="dartunis.apk" data-t="get">Télécharger le fichier</a></p>
-          <ol><li data-t="a1">Quand le téléchargement finit, touchez Ouvrir.</li><li data-t="a2">La première fois, Android demande une autorisation : touchez Paramètres, puis Autoriser.</li><li data-t="a3">Touchez Installer.</li></ol>
-        </details>
       </div>
       <div class="way" id="iphone">
         <h3>iPhone</h3>
@@ -215,12 +211,12 @@
   const keep = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
 
   const fr = { otherLang: 'عرض الموقع بالعربية', kg: '{p} / kg', piece: '{p} la pièce', litre: '{p} le litre', out: 'Épuisé pour le moment', see: 'Choisir', choices: '{n} choix', from1: 'Dès {p}', count: '{n} produits', count1: '1 produit', order: '{k}, à commander', before: '{n} jours avant', rest: 'Pour le lendemain', until: 'avant {n} h', pieces: '{n} pièces', fewPieces: '{n} pièces', boxFrom: 'boîte à {p}',
-    near: 'Grand Tunis', far: 'Autres gouvernorats', small: 'Commande de moins de {p}', smallFees: '{far} (Grand Tunis : {near})', from: 'Dès {p} d’achats', free: 'Livraison offerte', pickup: 'Retrait en boutique', offered: 'Gratuit', hours: 'Horaires', closed: 'Jour de fermeture',
+    near: 'Livraison à Monastir', far: 'Ailleurs', farText: 'Retrait en boutique', from: 'Dès {p} d’achats', free: 'Livraison offerte', pickup: 'Retrait en boutique', offered: 'Gratuit', hours: 'Horaires', closed: 'Jour de fermeture',
     deposit: 'À partir de {p}, la boutique demande un acompte de {n} % en espèces.', days: ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'],
     whatsapp: 'WhatsApp', phone: 'Téléphone', findUs: 'Adresse', soon: 'Les vitrines se préparent. Revenez bientôt.', started: 'Le téléchargement commence. Suivez les étapes ci-dessous.', chrome: 'Ouvrir dans Chrome', put: 'C’est installé : ouvrez l’icône de la boutique.', menu: 'Ouvrez le menu du navigateur (⋮), puis touchez « Installer l’application » ou « Ajouter à l’écran d’accueil ». Si l’icône Dartunis est déjà là, c’est fait.' };
   all('[data-t]').forEach((e) => { fr[e.dataset.t] ??= e.textContent; });
   const ar = { otherLang: 'Afficher le site en français', kg: '{p} / كغ', piece: '{p} للقطعة', litre: '{p} للتر', out: 'نفد حاليًا', see: 'اختر', choices: '{n} أنواع', from1: 'ابتداءً من {p}', count: '{n} منتجات', count1: 'منتج واحد', order: '{k}، الطلب', before: 'قبل {n} أيام', rest: 'للغد، الطلب', until: 'قبل الساعة {n}', pieces: '{n} قطعة', fewPieces: '{n} قطع', boxFrom: 'العلبة بـ {p}',
-    near: 'تونس الكبرى', far: 'بقية الولايات', small: 'طلبية أقل من {p}', smallFees: '{far} (تونس الكبرى: {near})', from: 'ابتداءً من {p}', free: 'توصيل مجاني', pickup: 'الاستلام من المحل', offered: 'مجاني', hours: 'أوقات العمل', closed: 'يوم الراحة',
+    near: 'التوصيل في المنستير', far: 'خارج المنستير', farText: 'الاستلام من المحل', from: 'ابتداءً من {p}', free: 'توصيل مجاني', pickup: 'الاستلام من المحل', offered: 'مجاني', hours: 'أوقات العمل', closed: 'يوم الراحة',
     deposit: 'ابتداءً من {p}، يطلب المحل تسبقة قدرها {n} % نقدًا.', days: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
     whatsapp: 'واتساب', phone: 'الهاتف', findUs: 'العنوان', soon: 'الواجهات قيد الإعداد. عد إلينا قريبًا.', started: 'بدأ التحميل. اتبع الخطوات أدناه.', chrome: 'افتح في Chrome', put: 'تم التثبيت: افتح أيقونة المحل.', menu: 'افتح قائمة المتصفح (⋮) ثم اضغط على «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». إن كانت أيقونة Dartunis موجودة فقد تم الأمر.', android: 'Android والحاسوب', file: 'أفضّل ملف Android (APK، 51 ميغا)',
     navShop: 'الواجهة', navHow: 'كيف تطلب', navFees: 'التوصيل', navContact: 'اتصل بنا', open: 'افتح المحل', h1: 'املأ علبتك بحلويات تونسية', lead: 'حلو ومالح، بالكيلو أو بالقطعة أو في علبة. اطلب في دقائق، مع التوصيل أو الاستلام من المحل، والدفع نقدًا.',
@@ -282,7 +278,7 @@
   }
   function drawInfo() {
     const rows = [], row = (a, b) => rows.push((() => { const d = make('div'); d.append(make('dt', '', a), make('dd', '', b)); return d; })());
-    if (info) { row(t('near'), money(info.feeGrandTunis)); row(t('far'), money(info.feeOther)); if (info.smallOrderBelow) row(t('small', { p: money(info.smallOrderBelow) }), t('smallFees', { near: money(info.smallFeeGrandTunis), far: money(info.smallFeeOther) })); if (info.freeDeliveryFrom) row(t('from', { p: money(info.freeDeliveryFrom) }), t('free')); }
+    if (info) { row(t('near'), money(info.deliveryBase ?? info.feeOther)); row(t('far'), t('farText')); if (info.freeDeliveryFrom) row(t('from', { p: money(info.freeDeliveryFrom) }), t('free')); }
     row(t('pickup'), t('offered'));
     if (info?.hours) row(t('hours'), info.hours);
     for (const k of (shop.categories ?? [])) if (k.noticeDays > 1 && shop.products.some((p) => p.categoryId === k.id)) row(t('order', { k: say(k.name) }), lang === 'ar' && k.noticeDays === 2 ? 'قبل يومين' : t('before', { n: k.noticeDays }));
@@ -340,7 +336,6 @@
     await asked.prompt();
     if ((await asked.userChoice).outcome === 'accepted') $('state').textContent = t('put');
   });
-  $('get').addEventListener('click', () => { $('state').textContent = t('started'); });
   // Déjà ouvert depuis l'icône : rien à installer.
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) { $('application').hidden = true; document.querySelectorAll('a[href="#application"]').forEach((a) => { a.hidden = true; }); }
   draw();
