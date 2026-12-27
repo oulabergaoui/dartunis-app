@@ -46,7 +46,7 @@
   .top .in { display: flex; align-items: center; gap: 1.6rem; min-height: 4.2rem }
   .name { display: flex; align-items: center; gap: .7rem; text-decoration: none; margin-inline-end: auto }
   .name img { width: auto; height: 3.1rem }
-  .name b { white-space: nowrap; font: 400 clamp(1.15rem, 5.4vw, 1.6rem)/1 Rakkas, serif; unicode-bidi: isolate; direction: ltr }
+  .name b { white-space: nowrap; font: 400 clamp(1.15rem, 5.4vw, 1.6rem)/1 Rakkas, serif; unicode-bidi: isolate; direction: rtl }
   .top nav { display: none; gap: 1.6rem } .top nav a { text-decoration: none; padding: .5rem 0 } .top nav a:hover { text-decoration: underline; text-underline-offset: .35em; text-decoration-color: var(--lip) }
   #lang { flex: none; padding: 0 .85rem; min-height: 2.75rem; border: 1.5px solid var(--door); border-radius: 12px; background: #fdeef0; color: inherit; font: 600 1rem/1 Readex, sans-serif; cursor: pointer } #lang:lang(ar) { font-size: 1.2rem }
   .top .btn { min-height: 2.75rem; padding: .3rem 1.1rem; font-size: .95rem; border-radius: 10px }
@@ -127,7 +127,7 @@
 </head>
 <body>
 <header class="top"><div class="in">
-  <a class="name" href="#haut"><img src="site/mima.webp" alt="" width="47" height="50"><b data-name dir="ltr">دار MIMA</b></a>
+  <a class="name" href="#haut"><img src="site/mima.webp" alt="" width="47" height="50"><b data-name dir="rtl">دار MIMA</b></a>
   <nav><a href="#vitrine" data-t="navShop">La vitrine</a><a href="#commander" data-t="navHow">Commander</a><a href="#livraison" data-t="navFees">Livraison</a><a href="#contact" data-t="navContact">Contact</a></nav>
   <button id="lang" type="button" lang="ar" aria-label="عرض الموقع بالعربية">عربية</button>
   <a class="btn" href="/app/" data-in data-t="open">Ouvrir la boutique</a>
@@ -205,7 +205,7 @@
     <ul class="links" id="links"></ul>
   </div></section>
 </main>
-<footer><div class="in"><span><bdi data-name dir="ltr">دار MIMA</bdi></span><a href="/app/conditions" data-in data-t="terms">Conditions de vente</a><a href="/app/confidentialite" data-in data-t="privacy">Confidentialité</a></div></footer>
+<footer><div class="in"><span><bdi data-name dir="rtl">دار MIMA</bdi></span><a href="/app/conditions" data-in data-t="terms">Conditions de vente</a><a href="/app/confidentialite" data-in data-t="privacy">Confidentialité</a></div></footer>
 
 <script>
   if (location.host.endsWith('github.io')) location.replace('https://dartunis.onrender.com/');
@@ -215,12 +215,12 @@
   const keep = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
 
   const fr = { otherLang: 'عرض الموقع بالعربية', kg: '{p} / kg', piece: '{p} la pièce', litre: '{p} le litre', out: 'Épuisé pour le moment', see: 'Choisir', choices: '{n} choix', from1: 'Dès {p}', count: '{n} produits', count1: '1 produit', order: '{k}, à commander', before: '{n} jours avant', rest: 'Pour le lendemain', until: 'avant {n} h', pieces: '{n} pièces', fewPieces: '{n} pièces', boxFrom: 'boîte à {p}',
-    near: 'Grand Tunis', far: 'Autres gouvernorats', from: 'Dès {p} d’achats', free: 'Livraison offerte', pickup: 'Retrait en boutique', offered: 'Gratuit', hours: 'Horaires', closed: 'Jour de fermeture',
+    near: 'Grand Tunis', far: 'Autres gouvernorats', small: 'Commande de moins de {p}', smallFees: '{far} (Grand Tunis : {near})', from: 'Dès {p} d’achats', free: 'Livraison offerte', pickup: 'Retrait en boutique', offered: 'Gratuit', hours: 'Horaires', closed: 'Jour de fermeture',
     deposit: 'À partir de {p}, la boutique demande un acompte de {n} % en espèces.', days: ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'],
     whatsapp: 'WhatsApp', phone: 'Téléphone', findUs: 'Adresse', soon: 'Les vitrines se préparent. Revenez bientôt.', started: 'Le téléchargement commence. Suivez les étapes ci-dessous.', chrome: 'Ouvrir dans Chrome', put: 'C’est installé : ouvrez l’icône de la boutique.', menu: 'Ouvrez le menu du navigateur (⋮), puis touchez « Installer l’application » ou « Ajouter à l’écran d’accueil ». Si l’icône Dartunis est déjà là, c’est fait.' };
   all('[data-t]').forEach((e) => { fr[e.dataset.t] ??= e.textContent; });
   const ar = { otherLang: 'Afficher le site en français', kg: '{p} / كغ', piece: '{p} للقطعة', litre: '{p} للتر', out: 'نفد حاليًا', see: 'اختر', choices: '{n} أنواع', from1: 'ابتداءً من {p}', count: '{n} منتجات', count1: 'منتج واحد', order: '{k}، الطلب', before: 'قبل {n} أيام', rest: 'للغد، الطلب', until: 'قبل الساعة {n}', pieces: '{n} قطعة', fewPieces: '{n} قطع', boxFrom: 'العلبة بـ {p}',
-    near: 'تونس الكبرى', far: 'بقية الولايات', from: 'ابتداءً من {p}', free: 'توصيل مجاني', pickup: 'الاستلام من المحل', offered: 'مجاني', hours: 'أوقات العمل', closed: 'يوم الراحة',
+    near: 'تونس الكبرى', far: 'بقية الولايات', small: 'طلبية أقل من {p}', smallFees: '{far} (تونس الكبرى: {near})', from: 'ابتداءً من {p}', free: 'توصيل مجاني', pickup: 'الاستلام من المحل', offered: 'مجاني', hours: 'أوقات العمل', closed: 'يوم الراحة',
     deposit: 'ابتداءً من {p}، يطلب المحل تسبقة قدرها {n} % نقدًا.', days: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
     whatsapp: 'واتساب', phone: 'الهاتف', findUs: 'العنوان', soon: 'الواجهات قيد الإعداد. عد إلينا قريبًا.', started: 'بدأ التحميل. اتبع الخطوات أدناه.', chrome: 'افتح في Chrome', put: 'تم التثبيت: افتح أيقونة المحل.', menu: 'افتح قائمة المتصفح (⋮) ثم اضغط على «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». إن كانت أيقونة Dartunis موجودة فقد تم الأمر.', android: 'Android والحاسوب', file: 'أفضّل ملف Android (APK، 51 ميغا)',
     navShop: 'الواجهة', navHow: 'كيف تطلب', navFees: 'التوصيل', navContact: 'اتصل بنا', open: 'افتح المحل', h1: 'املأ علبتك بحلويات تونسية', lead: 'حلو ومالح، بالكيلو أو بالقطعة أو في علبة. اطلب في دقائق، مع التوصيل أو الاستلام من المحل، والدفع نقدًا.',
@@ -282,7 +282,7 @@
   }
   function drawInfo() {
     const rows = [], row = (a, b) => rows.push((() => { const d = make('div'); d.append(make('dt', '', a), make('dd', '', b)); return d; })());
-    if (info) { row(t('near'), money(info.feeGrandTunis)); row(t('far'), money(info.feeOther)); if (info.freeDeliveryFrom) row(t('from', { p: money(info.freeDeliveryFrom) }), t('free')); }
+    if (info) { row(t('near'), money(info.feeGrandTunis)); row(t('far'), money(info.feeOther)); if (info.smallOrderBelow) row(t('small', { p: money(info.smallOrderBelow) }), t('smallFees', { near: money(info.smallFeeGrandTunis), far: money(info.smallFeeOther) })); if (info.freeDeliveryFrom) row(t('from', { p: money(info.freeDeliveryFrom) }), t('free')); }
     row(t('pickup'), t('offered'));
     if (info?.hours) row(t('hours'), info.hours);
     for (const k of (shop.categories ?? [])) if (k.noticeDays > 1 && shop.products.some((p) => p.categoryId === k.id)) row(t('order', { k: say(k.name) }), lang === 'ar' && k.noticeDays === 2 ? 'قبل يومين' : t('before', { n: k.noticeDays }));
