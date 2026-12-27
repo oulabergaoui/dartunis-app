@@ -1,9 +1,9 @@
 {
  "id": "/app/",
- "name": "Dartunis",
- "short_name": "Dartunis",
+ "name": "دار MIMA 👌",
+ "short_name": "دار MIMA 👌",
  "lang": "fr",
- "dir": "auto",
+ "dir": "ltr",
  "start_url": "/app/",
  "scope": "/",
  "display": "standalone",
