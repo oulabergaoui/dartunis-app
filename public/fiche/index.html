@@ -321,7 +321,7 @@ function openPicker() {
   const fill = () => {
     const q = search.value.trim().toLowerCase(); list.replaceChildren();
     for (const cat of shop.categories) {
-      const here = shop.products.filter((p) => p.categoryId === cat.id && p.available && !draft.items.some((i) => i.productId === p.id) && (name(p) + ' ' + p.name.fr).toLowerCase().includes(q));
+      const here = shop.products.filter((p) => p.categoryId === cat.id && p.available && (name(p) + ' ' + p.name.fr).toLowerCase().includes(q));
       if (!here.length) continue;
       list.append(el('h2', name(cat)));
       for (const p of here) {
