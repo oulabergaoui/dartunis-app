@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- La fiche d'une commande, ouverte par le lien envoyé sur WhatsApp : /fiche/?c=<identifiant>. Une page à part, sans l'application : elle s'ouvre tout de suite. outils/web.py remplit les deux valeurs. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فيش الكوموند، دار MIMA</title>
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#fdf4f3">
+<meta property="og:title" content="فيش كومندتك 🧾"><meta property="og:description" content="شوف التفاصيل والمجموع، وأكّدها بلمسة."><meta property="og:image" content="https://darmima.onrender.com/partage.png"><meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="/icone-48.png">
+<style>
+  @font-face { font-family: Rakkas; src: url(/Rakkas-Regular.woff2); font-display: swap }
+  @font-face { font-family: Readex; src: url(/ReadexPro-Regular.woff2); font-display: swap }
+  @font-face { font-family: Readex; font-weight: 600; src: url(/ReadexPro-SemiBold.woff2); font-display: swap }
+  @font-face { font-family: Marcellus; src: url(/Marcellus-Regular.woff2); font-display: swap }
+  :root { --ink: #3f2e2a; --soft: #7a655e; --wall: #fdf4f3; --tint: #fbf6f3; --pink: #fbdfe3; --berry: #b4566a; --line: #efe3dc; --nude: #f5e9e0 }
+  * { box-sizing: border-box; margin: 0 }
+  body { background: var(--wall); color: var(--ink); font: 400 15px/1.65 Readex, system-ui, sans-serif; -webkit-text-size-adjust: 100%; padding: 20px 14px calc(28px + env(safe-area-inset-bottom)) }
+  main { max-width: 460px; margin: 0 auto; display: grid; gap: 14px }
+  [hidden] { display: none !important }
+  bdi, .ltr { unicode-bidi: isolate }
+  .ltr { direction: ltr; display: inline-block }
+
+  .fiche { background: #fff; border-radius: 22px 22px 0 0; padding: 22px 18px 26px; position: relative; filter: drop-shadow(0 8px 18px rgba(120, 70, 60, .10)) }
+  /* Le bas du ticket, en festons. */
+  .fiche::after { content: ''; position: absolute; inset: 100% 0 auto; height: 10px; background: radial-gradient(circle at 10px 0, #fff 9.5px, transparent 10px) 0 0 / 20px 10px repeat-x }
+  header { display: flex; align-items: center; gap: 14px }
+  header img { width: 66px; height: 66px; border-radius: 50%; border: 2px solid var(--pink) }
+  h1 { font: 400 30px/1.15 Rakkas, serif; color: var(--berry) }
+  .shop { font: 400 18px/1.3 Marcellus, Rakkas, serif; letter-spacing: .02em }
+  .num { color: var(--soft); font-size: 13px }
+  .state { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 5px 13px; border-radius: 99px; background: var(--pink); font-weight: 600; font-size: 14px }
+  .state::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--berry) }
+  .ok .state { background: #e6f0dc } .ok .state::before { background: #6a9150 }
+  .off .state { background: var(--nude); color: var(--soft) } .off .state::before { background: var(--soft) }
+  .hello { margin-top: 12px }
+
+  dl { margin-top: 14px; display: grid; gap: 1px; border-radius: 14px; overflow: hidden; background: var(--line) }
+  dl div { display: flex; justify-content: space-between; gap: 14px; background: var(--tint); padding: 10px 13px }
+  dt { color: var(--soft); flex: none } dd { font-weight: 600; text-align: end }
+
+  h2 { font: 400 21px/1.3 Rakkas, serif; margin-top: 20px }
+  ul { list-style: none; padding: 0 }
+  li { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line) }
+  li img, li i { width: 58px; height: 58px; border-radius: 13px; object-fit: cover; background: var(--nude); display: block }
+  li b { display: block; font-weight: 600; line-height: 1.45 }
+  li small { color: var(--soft); font-size: 13px; line-height: 1.5; display: block }
+  .price { font-weight: 600; white-space: nowrap }
+  .sums { margin-top: 12px; display: grid; gap: 6px }
+  .sums p { display: flex; justify-content: space-between; gap: 12px }
+  .sums .total { margin-top: 6px; padding: 12px 14px; border-radius: 14px; background: var(--pink); font-weight: 600; font-size: 19px }
+  .cash { color: var(--soft); font-size: 13.5px; margin-top: 10px }
+  .note { margin-top: 14px; padding: 10px 13px; border-radius: 14px; background: var(--nude) }
+  .note b { display: block; font-size: 13px }
+
+  .acts { display: grid; gap: 10px; margin-top: 16px }
+  .btn { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 16px; border-radius: 15px; border: 1px solid #e0c3b8; background: #fff; color: var(--ink); font: 600 16px/1.4 Readex, sans-serif; text-decoration: none; text-align: center; cursor: pointer }
+  .btn.main { background: var(--berry); border-color: var(--berry); color: #fff }
+  .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px }
+  .btn.quiet { border-color: transparent; background: none; color: var(--soft); min-height: 44px }
+  .btn[disabled] { opacity: .55 }
+  .bad { color: #a3223a; font-weight: 600; text-align: center }
+  .card { background: #fff; border-radius: 18px; padding: 16px; display: grid; gap: 12px; margin-top: 16px; box-shadow: 0 6px 16px rgba(120, 70, 60, .07) }
+  .card h2 { margin: 0 }
+  label { display: grid; gap: 5px; font-weight: 600; font-size: 14px }
+  input, select, textarea { width: 100%; min-height: 48px; padding: 10px 13px; border: 1px solid #d9bdb2; border-radius: 13px; background: #fff; color: var(--ink); font: 400 16px/1.5 Readex, sans-serif }
+  textarea { min-height: 76px; resize: vertical }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--pink); border-color: var(--berry) }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px }
+  .chip { min-height: 42px; padding: 7px 14px; border: 1px solid transparent; border-radius: 12px; background: var(--tint); color: var(--ink); font: 400 14px/1.4 Readex, sans-serif; cursor: pointer }
+  .chip[aria-pressed=true] { background: var(--pink); border-color: var(--berry); font-weight: 600 }
+  .edit { grid-column: 1 / -1; display: grid; gap: 10px }
+  .step { display: flex; align-items: center; gap: 8px; flex-wrap: wrap }
+  .step button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #e0c3b8; background: #fff; color: var(--ink); font: 600 22px/1 Readex, sans-serif; cursor: pointer }
+  .step output, .step input { min-width: 74px; width: 74px; text-align: center; font-weight: 600 }
+  .step .txt { width: auto; border: 0; background: none; color: var(--berry); font: 600 14px/1.4 Readex, sans-serif; padding: 0 6px }
+  .step .out { margin-inline-start: auto; color: var(--soft) }
+  .picker { position: fixed; inset: 0; background: var(--wall); overflow: auto; padding: 14px 14px 40px; z-index: 5 }
+  .picker > div { max-width: 460px; margin: 0 auto; display: grid; gap: 12px }
+  .bar { position: sticky; top: -14px; background: var(--wall); padding: 12px 0; display: flex; gap: 10px; z-index: 1 }
+  .bar .btn { flex: none; min-height: 48px }
+  .pick { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; width: 100%; padding: 8px; border: 0; border-radius: 14px; background: #fff; color: inherit; font: inherit; text-align: start; cursor: pointer }
+  .pick img, .pick i { width: 52px; height: 52px; border-radius: 11px; object-fit: cover; background: var(--nude) }
+  .hint { color: var(--soft); font-size: 13px; text-align: center }
+  .wait { text-align: center; padding: 70px 10px; color: var(--soft) }
+  .wait img { width: 92px; height: 92px; border-radius: 50%; margin-bottom: 14px }
+  .wait b { display: block; color: var(--ink); font-size: 17px }
+</style>
+</head>
+<body>
+<main>
+  <section class="wait" id="wait" aria-live="polite"><img src="/icone-192.png" alt=""><b id="say">لحظة، نجيبولك في الفيش…</b><span id="more"></span></section>
+  <article class="fiche" id="fiche" hidden>
+    <header><img src="/icone-192.png" alt=""><div><h1>فيش الكوموند</h1><p class="shop" id="shop"></p><p class="num"><bdi class="ltr" id="number"></bdi></p></div></header>
+    <p class="state" id="state"></p>
+    <p class="hello" id="hello"></p>
+    <dl id="facts"></dl>
+    <h2>شنوة فيها</h2>
+    <ul id="lines"></ul>
+    <div class="sums" id="sums"></div>
+    <p class="cash" id="cash"></p>
+    <p class="note" id="note" hidden><b>ملاحظتك</b><span></span></p>
+  </article>
+  <section id="form" hidden></section>
+  <nav class="acts" id="acts" hidden></nav>
+</main>
+<script>
+const API = 'https://dartunis-api-kubr.onrender.com', ID = new URLSearchParams(location.search).get('c') || '';
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const button = (text, cls, onclick) => { const b = el('button', text, cls); b.type = 'button'; b.onclick = onclick; return b; };
+const money = (m) => (m % 1000 ? (m / 1000).toFixed(3).replace('.', ',') : String(m / 1000)) + ' د.ت';
+const DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const MONTHS = ['جانفي', 'فيفري', 'مارس', 'أفريل', 'ماي', 'جوان', 'جويلية', 'أوت', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+const SLOTS = ['09-11', '11-13', '13-15', '15-17', '17-19'];
+const day = (d) => { const x = new Date(d + 'T00:00:00Z'); return DAYS[x.getUTCDay()] + ' ' + x.getUTCDate() + ' ' + MONTHS[x.getUTCMonth()]; };
+const slot = (s) => { const [from, to] = s.split('-'); return 'من ' + Number(from) + ' إلى ' + Number(to); };
+const name = (x) => x.name.ar || x.name.fr;
+const photo = (url) => { if (!url) return el('i'); const i = el('img'); i.alt = ''; i.loading = 'lazy'; i.src = url.startsWith('/') ? API + url : url; i.onerror = () => i.replaceWith(el('i')); return i; };
+const ERRORS = {
+  product_unavailable: 'فمّا حاجة ما عادش موجودة توّا. نحّيها وعاود.', day_too_early: 'النهار هذا قريب برشا، الكوجينة ما تلحقش. اختار نهار آخر.',
+  day_closed: 'نكونو مسكّرين النهار هذا. اختار نهار آخر.', day_full: 'النهار هذا تعبّى. اختار نهار آخر.',
+  order_locked: 'الكوموند هذي تأكّدت ولا تبدّلت من قبل. هاي كيفاش ولّات.', price_changed: 'السوم تبدّل. ثبّت في المجموع الجديد وعاود أكّد.',
+  too_many_requests: 'جرّبت برشا مرّات. استنّى شوية وعاود.',
+};
+const STATE = {
+  received: ['نستنّاو في تأكيدك', '', 'هذي كومندتك. ثبّت فيها، أكّدها ولا بدّل اللي تحب.'],
+  changed: ['وصلنا التبديل متاعك', '', 'شفنا شنوة بدّلت. توّا نثبّتو فيها ونأكّدولك على واتساب 🤍'],
+  no: ['لغيتها', 'off', 'وصلنا اللي ما عادش تحبها. بدّلت رايك؟ تنجّم مازلت تأكّدها.'],
+  confirmed: ['مؤكّدة ✅', 'ok', 'كومندتك مؤكّدة، يعيشك على ثقتك فينا 🤍'],
+  preparing: ['قاعدين نحضّرو فيها 👩\u200d🍳', 'ok', 'كومندتك في الكوجينة توّا 🤍'],
+  done: ['وصلتك، بالصحّة والهناء', 'ok', 'يعيشك، نستنّاوك مرّة أخرى 🤍'],
+  cancelled: ['ملغاة', 'off', 'الكوموند هذي تلغات. تحب ترجّعها؟ اكتبلنا.'],
+};
+
+/** Demande au serveur. Il dort parfois : son réveil peut prendre une minute. */
+async function ask(path, body) {
+  const r = await fetch(API + '/v1' + path, { signal: AbortSignal.timeout(60000), ...(body && { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }) });
+  const answer = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error('non'), { status: r.status, code: answer.error?.code ?? answer.code });
+  return answer;
+}
+
+/** o : la commande du serveur. draft : ce que le client est en train de changer. quote : ses prix, calculés par le serveur. */
+let o, draft, quote, editing = false, shop = null, busy = false, turn = 0, problem = '';
+
+function reset() {
+  editing = false; problem = '';
+  draft = { items: o.items ? structuredClone(o.items) : [], mode: o.mode, day: o.day, slot: o.slot, note: o.note, name: '', address: '' };
+  quote = o;
+}
+function render() { renderFiche(); renderLines(); renderForm(); renderActs(); $('wait').hidden = true; $('fiche').hidden = false; }
+
+function renderFiche() {
+  const [state, look, hello] = STATE[o.status === 'received' && STATE[o.clientAnswer] ? o.clientAnswer : o.status];
+  $('fiche').className = 'fiche ' + look;
+  $('shop').textContent = o.shop.name; $('number').textContent = o.number; $('state').textContent = state;
+  $('hello').textContent = 'عسلامة' + (o.name ? ' ' + o.name : '') + ' 🌸 ' + hello;
+  const facts = editing ? [] : [['النهار', day(o.day)], ['الوقت', slot(o.slot)], ['كيفاش توصلك', o.mode === 'pickup' ? 'تجي تاخذها من عندنا' : 'توصيل للدار']];
+  if (!editing && o.mode === 'pickup' && o.shop.address) facts.push(['وين', o.shop.address]);
+  $('facts').replaceChildren(...facts.map(([k, v]) => { const row = el('div'); row.append(el('dt', k), el('dd', v)); return row; }));
+  $('facts').hidden = editing;
+  $('note').hidden = editing || !o.note; $('note').lastElementChild.textContent = o.note;
+}
+
+function renderLines() {
+  const pictures = editing ? draft.items.map((i) => shop.product(i.productId)?.imageUrl) : o.lines.map((l) => l.picture);
+  $('lines').replaceChildren(...quote.lines.map((l, n) => {
+    const row = el('li'), text = el('div');
+    text.append(el('b', l.label.ar || l.label.fr), el('small', (l.quantity > 1 ? l.quantity + ' × ' : '') + (l.detail.ar || l.detail.fr)));
+    row.append(photo(pictures[n]), text, el('span', money(l.total), 'price'));
+    if (editing) row.append(editLine(n));
+    return row;
+  }));
+  if (editing) {
+    const row = el('li'); row.style.border = 0;
+    const add = button('+ زيد حاجة', 'btn', openPicker); add.style.gridColumn = '1 / -1'; row.append(add); $('lines').append(row);
+  }
+  const rows = [], sum = (k, v, cls) => { const p = el('p', null, cls); p.append(el('span', k), el('span', v)); rows.push(p); };
+  const mode = editing ? draft.mode : o.mode;
+  if (quote.discount || mode === 'delivery') sum(quote.discount ? 'قبل التخفيض' : 'قبل التوصيل', money(quote.subtotal));
+  if (quote.discount) sum('التخفيض', '− ' + money(quote.discount));
+  if (mode === 'delivery') sum('التوصيل', quote.deliveryFee ? money(quote.deliveryFee) : 'بلاش');
+  sum('المجموع', money(quote.total), 'total');
+  $('sums').replaceChildren(...rows); $('sums').style.opacity = busy ? .5 : 1;
+  $('cash').textContent = 'الخلاص كاش ' + (mode === 'pickup' ? 'كي تجي تاخذها.' : 'وقت اللي توصلك.') + (quote.deposit && !o.depositReceived && o.status !== 'cancelled' ? ' العربون المطلوب: ' + money(quote.deposit) + '.' : '');
+}
+
+/** Sous une ligne : la quantité, au poids ou à la pièce, ce qu'on met dans un assortiment, retirer. */
+function editLine(n) {
+  const item = draft.items[n], p = shop.product(item.productId), box = el('div', null, 'edit'), step = el('div', null, 'step');
+  const set = (change) => { Object.assign(item, change); requote(); };
+  if (item.kind === 'weight') {
+    const g = item.grams, minus = button('−', '', () => set({ grams: Math.max(250, g - 250) })), plus = button('+', '', () => set({ grams: Math.min(20000, g + 250) }));
+    minus.disabled = g <= 250; minus.setAttribute('aria-label', 'نقّص'); plus.setAttribute('aria-label', 'زيد');
+    step.append(minus, el('output', g < 1000 ? g + ' غ' : String(g / 1000).replace('.', ',') + ' كغ'), plus);
+  } else if (item.kind === 'piece') {
+    const least = p?.perLitre ? 1 : o.minPieces, to = (v) => Math.min(200, Math.max(least, Math.round(v) || least));
+    const minus = button('−', '', () => set({ pieces: to(item.pieces - 1) })), plus = button('+', '', () => set({ pieces: to(item.pieces + 1) })), count = el('input');
+    minus.disabled = item.pieces <= least; minus.setAttribute('aria-label', 'نقّص'); plus.setAttribute('aria-label', 'زيد');
+    count.type = 'number'; count.inputMode = 'numeric'; count.value = item.pieces; count.setAttribute('aria-label', 'قدّاش'); count.onchange = () => set({ pieces: to(+count.value) });
+    step.append(minus, count, plus, el('span', p?.perLitre ? 'ليترة' : 'قطعة'));
+  }
+  if (p && !p.perLitre && (p.unit === 'kg' || p.pieceWeightG)) step.append(button(item.kind === 'weight' ? 'نحبّها بالقطعة' : 'نحبّها بالميزان', 'txt', () => {
+    draft.items[n] = { kind: item.kind === 'weight' ? 'piece' : 'weight', productId: item.productId, ...(item.kind === 'weight' ? { pieces: Math.max(o.minPieces, 10) } : { grams: 500 }), quantity: 1, ...(item.picks && { picks: item.picks }) }; requote();
+  }));
+  if (draft.items.length > 1) { const out = button('نحّيها', 'txt out', () => { draft.items.splice(n, 1); requote(); }); step.append(out); }
+  box.append(step);
+  if (p?.mix) {
+    const chips = el('div', null, 'chips'), picks = item.picks ?? [];
+    for (const x of shop.mix(p)) chips.append(chip(name(x), picks.includes(x.id), () => set({ picks: picks.includes(x.id) ? picks.filter((i) => i !== x.id) : [...picks, x.id].slice(0, 20) })));
+    box.append(el('small', 'شنوة تحب فيها؟ كان ما تختارش، نختارولك أحنا.'), chips);
+  }
+  return box;
+}
+function chip(text, on, onclick) { const b = button(text, 'chip', onclick); b.setAttribute('aria-pressed', on); return b; }
+
+/** Après chaque changement, le serveur refait le prix. Une réponse en retard ne remplace pas la suivante. */
+async function requote() {
+  const mine = ++turn; busy = true; problem = ''; renderActs(); $('sums').style.opacity = .5;
+  try { const q = await ask('/fiche/' + ID + '/preview', { items: draft.items, mode: draft.mode }); if (mine !== turn) return; quote = q; } catch (e) { if (mine !== turn) return; problem = ERRORS[e.code] || 'الكونكسيون ما مشاتش. عاود جرّب.'; }
+  busy = false; renderLines(); renderActs();
+}
+
+function field(label, node, value, onput) { const l = el('label', label); node.value = value; node.oninput = () => onput(node.value); l.append(node); return l; }
+function renderForm() {
+  const form = $('form'), card = el('div', null, 'card'), open = o.items && o.status === 'received';
+  form.replaceChildren();
+  if (open && editing) {
+    const redo = () => { renderForm(); };
+    card.append(el('h2', 'وقتاش وكيفاش'));
+    const pick = el('select'); for (const d of shop.days()) { const x = el('option', day(d)); x.value = d; pick.append(x); }
+    card.append(field('النهار', pick, draft.day, (v) => { draft.day = v; }));
+    const slots = el('div', null, 'chips'); for (const s of SLOTS) slots.append(chip(slot(s), draft.slot === s, () => { draft.slot = s; redo(); }));
+    const modes = el('div', null, 'chips'); for (const [m, t] of [['delivery', 'توصيل للدار'], ['pickup', 'نجي ناخذها']]) modes.append(chip(t, draft.mode === m, () => { draft.mode = m; redo(); requote(); }));
+    card.append(slots, modes);
+    const note = el('textarea'); note.maxLength = 500; card.append(field('ملاحظة', note, draft.note, (v) => { draft.note = v; }));
+  } else if (open && (!o.name || (o.mode === 'delivery' && !o.hasAddress))) card.append(el('h2', 'كمّلنا معلوماتك'));
+  if (open && !o.name) { const i = el('input'); i.maxLength = 80; i.autocomplete = 'name'; card.append(field('اسمك', i, draft.name, (v) => { draft.name = v; })); }
+  if (open && draft.mode === 'delivery' && !o.hasAddress) { const i = el('input'); i.maxLength = 200; i.autocomplete = 'street-address'; i.placeholder = 'النهج وعلامة قريبة'; card.append(field('عنوانك في المنستير', i, draft.address, (v) => { draft.address = v; })); }
+  if (card.childNodes.length) form.append(card);
+  form.hidden = !card.childNodes.length;
+}
+
+function renderActs(sure) {
+  const acts = $('acts'), wa = o.shop.whatsapp.replace(/\D/g, '').replace(/^(00)?216(?=\d{8}$)/, ''), ref = '\u2068' + o.number + '\u2069';
+  const link = (label, text, cls) => { const a = el('a', label, 'btn ' + cls); a.href = 'https://wa.me/216' + wa + '?text=' + encodeURIComponent(text); return a; };
+  const list = [];
+  if (problem) { const p = el('p', problem, 'bad'); p.setAttribute('role', 'alert'); list.push(p); }
+  if (o.items && o.status === 'received') {
+    if (editing) {
+      const b = button(busy ? 'لحظة…' : 'ابعث التبديل، ' + money(quote.total), 'btn main', () => send('yes')); b.disabled = busy || !!problem;
+      list.push(b, button('ما نبدّل شي', 'btn', () => { reset(); turn++; busy = false; render(); scrollTo(0, 0); }), el('p', 'يوصلنا التبديل، ونأكّدولك على واتساب.', 'hint'));
+    } else if (sure) {
+      list.push(el('p', 'متأكّد تحب تلغيها؟', 'hint'), button('إي، ألغيها', 'btn main', () => send('no')), button('لا، خلّيها', 'btn', () => renderActs()));
+    } else {
+      const changed = o.clientAnswer === 'changed';
+      if (!changed) { const b = button(busy ? 'لحظة…' : 'إي، نأكّد الكوموند', 'btn main', () => send('yes')); b.disabled = busy; list.push(b); }
+      const c = button('نحب نبدّل حاجة', 'btn', edit); c.disabled = busy; list.push(c);
+      if (o.clientAnswer !== 'no') list.push(button('لا، ألغيها', 'btn quiet', () => renderActs(true)));
+      if (changed && wa) list.push(link('اكتبلنا على واتساب', 'عسلامة، على خاطر الكوموند ' + ref + ': ', 'quiet'));
+    }
+  } else if (wa && o.status === 'received') {
+    list.push(link('إي، نأكّد الكوموند', 'إي، نأكّد الكوموند ' + ref + ' ✅', 'main'), link('نحب نبدّل حاجة', 'عسلامة، نحب نبدّل حاجة في الكوموند ' + ref + ': ', ''), el('p', 'يتحلّ واتساب والميساج مكتوب، ما عليك كان تبعثو.', 'hint'));
+  } else if (wa) list.push(link('اكتبلنا على واتساب', 'عسلامة، على خاطر الكوموند ' + ref + ': ', 'main'));
+  acts.replaceChildren(...list); acts.hidden = !list.length;
+}
+
+async function send(answer) {
+  if (busy) return;
+  if (answer === 'yes' && draft.name.trim().length === 1) { problem = 'اكتب اسمك كامل.'; return renderActs(); }
+  if (answer === 'yes' && draft.address.trim() && draft.address.trim().length < 3) { problem = 'اكتب النهج وعلامة قريبة.'; return renderActs(); }
+  busy = true; problem = ''; renderActs();
+  let text = '';
+  try {
+    o = await ask('/fiche/' + ID + '/answer', answer === 'no' ? { answer } : { answer, items: draft.items, mode: draft.mode, day: draft.day, slot: draft.slot, note: draft.note.trim(), name: draft.name.trim(), address: draft.address.trim(), total: quote.total });
+  } catch (e) {
+    text = ERRORS[e.code] || 'الكونكسيون ما مشاتش. عاود جرّب.';
+    if (e.code === 'price_changed' && editing) { await requote(); problem = text; return renderActs(); }
+    if (e.code !== 'order_locked' && e.code !== 'price_changed') { busy = false; problem = text; return renderActs(); }
+    try { o = await ask('/fiche/' + ID); } catch { /* on garde ce qu'on a */ }
+  }
+  busy = false; reset(); problem = text; render(); scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/** Les produits et les jours ne se chargent que si le client veut changer quelque chose. */
+async function edit() {
+  if (busy) return;
+  if (!shop) {
+    busy = true; problem = ''; renderActs();
+    try {
+      const [c, days] = await Promise.all([ask('/catalog'), ask('/catalog/days')]);
+      shop = {
+        ...c, product: (id) => c.products.find((p) => p.id === id),
+        /** Les jours ouverts, assez loin pour ce qu'il y a dans le panier. Le jour convenu reste toujours possible. */
+        days() {
+          const notice = Math.max(1, ...draft.items.map((i) => c.categories.find((x) => x.id === shop.product(i.productId)?.categoryId)?.noticeDays ?? 1));
+          return [...new Set([o.day, ...days.slice(notice - 1).filter((d) => d.state === 'open').map((d) => d.day)])].sort().slice(0, 21);
+        },
+        /** Comme shared/src/mix.ts. */
+        mix(m) {
+          const here = c.products.filter((p) => p.categoryId === m.categoryId && p.available && !p.mix), groups = c.groups.filter((g) => here.some((p) => p.groupId === g.id));
+          return [...groups, ...here.filter((p) => !groups.some((g) => g.id === p.groupId))];
+        },
+      };
+    } catch { busy = false; problem = 'الكونكسيون ما مشاتش. عاود جرّب.'; return renderActs(); }
+    busy = false;
+  }
+  editing = true; problem = ''; render(); $('lines').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function openPicker() {
+  const cover = el('div', null, 'picker'), inner = el('div'), bar = el('div', null, 'bar'), search = el('input'), list = el('div');
+  cover.setAttribute('role', 'dialog'); cover.setAttribute('aria-modal', 'true'); cover.setAttribute('aria-label', 'زيد حاجة');
+  const close = () => { cover.remove(); document.body.style.overflow = ''; };
+  search.type = 'search'; search.placeholder = 'لوّج…'; search.setAttribute('aria-label', 'لوّج'); list.style.cssText = 'display:grid;gap:9px';
+  const fill = () => {
+    const q = search.value.trim().toLowerCase(); list.replaceChildren();
+    for (const cat of shop.categories) {
+      const here = shop.products.filter((p) => p.categoryId === cat.id && p.available && !draft.items.some((i) => i.productId === p.id) && (name(p) + ' ' + p.name.fr).toLowerCase().includes(q));
+      if (!here.length) continue;
+      list.append(el('h2', name(cat)));
+      for (const p of here) {
+        const b = button(null, 'pick', () => { draft.items.push(p.unit === 'kg' ? { kind: 'weight', productId: p.id, grams: 500, quantity: 1 } : { kind: 'piece', productId: p.id, pieces: p.perLitre ? 1 : o.minPieces, quantity: 1 }); close(); renderForm(); requote(); });
+        b.append(photo(p.imageUrl), el('span', name(p)), el('span', money(p.price) + (p.unit === 'kg' ? ' / كغ' : p.perLitre ? ' / ل' : ''), 'price')); list.append(b);
+      }
+    }
+    if (!list.childNodes.length) list.append(el('p', 'ما لقيناش حاجة بالاسم هذا.', 'hint'));
+  };
+  search.oninput = fill; fill();
+  cover.onkeydown = (e) => { if (e.key === 'Escape') close(); };
+  bar.append(search, button('سكّر', 'btn', close)); inner.append(bar, list); cover.append(inner); document.body.append(cover); document.body.style.overflow = 'hidden';
+}
+
+const fail = (title, text, again) => {
+  $('say').textContent = title; $('more').textContent = text;
+  if (again) { const b = button('عاود جرّب', 'btn', () => location.reload()); b.style.margin = '16px auto 0'; $('wait').append(b); }
+};
+(async () => {
+  if (!/^[0-9a-f-]{36}$/i.test(ID)) return fail('الليان هذا ناقص', 'حلّ الليان كامل كيما بعثناهولك على واتساب.');
+  const slow = setTimeout(() => { $('more').textContent = 'يمكن تاخو شوية وقت، ما تسكّرش الصفحة.'; }, 5000);
+  for (let n = 0; n < 6; n++) {
+    try { o = await ask('/fiche/' + ID); clearTimeout(slow); reset(); render(); return; } catch (e) {
+      if (e.status === 404 || e.status === 400) { clearTimeout(slow); return fail('ما لقيناش الفيش هذي', 'يمكن الكوموند قديمة. اكتبلنا على واتساب ونعاونوك.'); }
+    }
+    await new Promise((ok) => setTimeout(ok, 3000)); // le serveur se réveille, ou pas de réseau
+  }
+  clearTimeout(slow); fail('الكونكسيون ما مشاتش', 'ثبّت في الأنترنات وعاود.', true);
+})();
+</script>
+</body>
+</html>
