@@ -59,6 +59,7 @@
   .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px }
   .btn.quiet { border-color: transparent; background: none; color: var(--soft); min-height: 44px }
   .btn[disabled] { opacity: .55 }
+  .look { padding: 12px 15px; border-radius: 14px; background: var(--nude); text-align: center; font-size: 14px }
   .bad { color: #a3223a; font-weight: 600; text-align: center }
   .card { background: #fff; border-radius: 18px; padding: 16px; display: grid; gap: 12px; margin-top: 16px; box-shadow: 0 6px 16px rgba(120, 70, 60, .07) }
   .card h2 { margin: 0 }
@@ -106,6 +107,8 @@
 </main>
 <script>
 const API = 'https://dartunis-api-kubr.onrender.com', ID = new URLSearchParams(location.search).get('c') || '';
+/** Ouverte par la boutique, pour regarder : aucune réponse possible, sinon elle confirmerait à la place du client. */
+const LOOK = new URLSearchParams(location.search).has('voir');
 const $ = (id) => document.getElementById(id);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
 const button = (text, cls, onclick) => { const b = el('button', text, cls); b.type = 'button'; b.onclick = onclick; return b; };
@@ -224,7 +227,7 @@ async function requote() {
 
 function field(label, node, value, onput) { const l = el('label', label); node.value = value; node.oninput = () => onput(node.value); l.append(node); return l; }
 function renderForm() {
-  const form = $('form'), card = el('div', null, 'card'), open = o.items && o.status === 'received';
+  const form = $('form'), card = el('div', null, 'card'), open = !LOOK && o.items && o.status === 'received';
   form.replaceChildren();
   if (open && editing) {
     const redo = () => { renderForm(); };
@@ -246,6 +249,7 @@ function renderActs(sure) {
   const acts = $('acts'), wa = o.shop.whatsapp.replace(/\D/g, '').replace(/^(00)?216(?=\d{8}$)/, ''), ref = '\u2068' + o.number + '\u2069';
   const link = (label, text, cls) => { const a = el('a', label, 'btn ' + cls); a.href = 'https://wa.me/216' + wa + '?text=' + encodeURIComponent(text); return a; };
   const list = [];
+  if (LOOK) { acts.replaceChildren(el('p', 'Aperçu pour la boutique. Le client voit ici les boutons pour confirmer, changer ou refuser.', 'look')); acts.firstChild.dir = 'ltr'; acts.hidden = false; return; }
   if (problem) { const p = el('p', problem, 'bad'); p.setAttribute('role', 'alert'); list.push(p); }
   if (o.items && o.status === 'received') {
     if (editing) {
