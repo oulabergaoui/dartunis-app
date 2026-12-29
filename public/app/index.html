@@ -31,7 +31,7 @@
 /* Ancienne adresse. */
 if (location.host === 'dartunis.onrender.com') location.replace(matchMedia('(display-mode: standalone)').matches || navigator.standalone === true ? '/demenage.html' : 'https://darmima.onrender.com' + location.pathname + location.search);
 /* Lu par frontend/shared/src/pwa/pwa.web.ts. Le navigateur propose l'installation avant que l'application soit chargée : on garde sa question. */
-var DARTUNIS = { version: '225d6176fbbf', question: null };
+var DARTUNIS = { version: '1cbe81de7a8a', question: null };
 addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); DARTUNIS.question = e; });
 /* Une page rechargée : 404.html l'a envoyée ici avec son adresse. */
 (function () { var p = new URLSearchParams(location.search).get('p'); if (p && p.indexOf('/app/') === 0 && p.indexOf('//') !== 0) history.replaceState(null, '', p); })();
@@ -43,6 +43,6 @@ addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); DARTU
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/app/_expo/static/js/web/__common-9a30c9ab3bd4a998f76d6c467b4612ed.js" defer></script><script src="/app/_expo/static/js/web/entry-1051b3a08a60784fd44d2ff7cbe915db.js" defer></script>
+  <script src="/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/app/_expo/static/js/web/__common-c57fa76ba5ad5e6d7710da4dc5fe597d.js" defer></script><script src="/app/_expo/static/js/web/entry-1051b3a08a60784fd44d2ff7cbe915db.js" defer></script>
 </body>
 </html>
