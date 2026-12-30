@@ -269,7 +269,10 @@
       a.href = (group ? '/app/groupe/' : '/app/produit/') + encodeURIComponent((group ?? p).id); a.dataset.in = '';
       const pic = make(photo ? 'img' : 'i'); if (photo) { pic.src = photo; pic.alt = ''; }
       cup.append(pic);
-      const price = !p.available ? t('out') : p.price ? t(p.unit === 'kg' ? 'kg' : p.perLitre ? 'litre' : 'piece', { p: money(p.price) }) : '';
+      // Une famille montre son prix le plus bas : « Dès 15 DT / kg ».
+      const cheap = group ? shop.products.filter((x) => x.groupId === group.id && x.available && x.price && x.unit === p.unit).reduce((low, x) => (x.price < low.price ? x : low), p) : p;
+      const cost = cheap.price ? t(cheap.unit === 'kg' ? 'kg' : cheap.perLitre ? 'litre' : 'piece', { p: money(cheap.price) }) : '';
+      const price = !p.available ? t('out') : cost && group && n > 1 ? t('from1', { p: cost }) : cost;
       a.append(cup, make('span', 'n', say((group ?? p).name)), make('span', p.available ? 'p' : 'p out', price), make('span', 'see', group ? t('choices', { n }) : t('see')));
       li.append(a); return li;
     }));
