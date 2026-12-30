@@ -185,6 +185,10 @@ function renderLines() {
   if (quote.discount) sum('التخفيض', '− ' + money(quote.discount));
   if (mode === 'delivery') sum('التوصيل', quote.deliveryFee ? money(quote.deliveryFee) : 'بلاش');
   sum('المجموع', money(quote.total), 'total');
+  if (o.depositReceived && o.deposit && o.status !== 'cancelled') {
+    sum('خلّصت مسبّق', '− ' + money(o.deposit));
+    if (o.status !== 'done') sum('الباقي', money(Math.max(0, quote.total - o.deposit)), 'total');
+  }
   $('sums').replaceChildren(...rows); $('sums').style.opacity = busy ? .5 : 1;
   $('cash').textContent = 'الخلاص كاش ' + (mode === 'pickup' ? 'كي تجي تاخذها.' : 'وقت اللي توصلك.') + (quote.deposit && !o.depositReceived && o.status !== 'cancelled' ? ' العربون المطلوب: ' + money(quote.deposit) + '.' : '');
 }
